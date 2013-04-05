@@ -1,4 +1,5 @@
 How does the engine work? Where would you start with your change? This is where you'll find out. (Eventually.)
 
 * [[General game overview|Docu: game overview]] - game folder layout, binaries etc.
+* [[Compile Guide]]
 * TODO
