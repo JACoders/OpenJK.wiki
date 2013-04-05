@@ -1,9 +1,10 @@
-# Windows
-## Common Startup
+# Common Startup
 Download the code off of this repository (or fork it, if you would like to contribute back. Either way, you MUST adhere to the GPL (so your project must be open-sourced)).
 
-## Using CMake
+# Using CMake
 TODO: cmake support
+
+# Windows
 
 ## Microsoft Visual Studio
 ### Singleplayer
