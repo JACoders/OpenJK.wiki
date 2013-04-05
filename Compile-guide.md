@@ -7,12 +7,12 @@ TODO: cmake support
 
 ## Microsoft Visual Studio
 ### Singleplayer
-Open the code/JediAcademy.sln using Visual Studio. Set your desired settings (Debug/Release), and hit Build Solution. It should now compile and be usable.
+Open the code/JediAcademy.sln using Visual Studio. Set your desired settings (Debug/Release), and hit Build Solution. It should now compile and be usable. It'll be located in code/Debug, or code/Release, accordingly.
 
 **Caution:** Singleplayer will give you assertion failures for missing shaders, which is quite common. Just hit ignore on them.
 
 ### Multiplayer
-Open the codemp/JKA_MP.sln using Visual Studio. Set your desired settings (Debug/Release), and hit Build Solution. It should now compile and be usable.
+Open the codemp/JKA_MP.sln using Visual Studio. Set your desired settings (Debug/Release), and hit Build Solution. It should now compile and be usable. It'll be located in codemp/Debug or codemp/Release, accordingly.
 
 # Macintosh
 Currently no Macintosh info. It is in the works, we are waiting for Aspyr/more info. Stay tuned.
