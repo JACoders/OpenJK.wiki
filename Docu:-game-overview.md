@@ -13,5 +13,7 @@ The Singleplayer is mostly the same (at this high level), but:
 
 * The UI code is merged with the engine in jasp.exe
 * The server and client game code are merged in jagamex86.dll
+* JASP.exe and jagamex86.dll code is located in /code/
+* OpenJK is capable of running modified versions of JK2's jk2gamex86.dll, which is similar to jagamex86.dll. This code is located in /codeJK2/
 
 None of this code was available before.
