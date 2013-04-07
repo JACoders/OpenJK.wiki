@@ -2,7 +2,7 @@ While the code for Jedi Academy's binaries (jasp.exe/jamp.exe/jagamex86.dll/jamp
 
 There are basically 3 ways of getting around that:
 
-1. Buying the game gets you all the assets. ([Jedi Academy](http://store.steampowered.com/app/6020/?snr=1_7_15__13) is avaliable on steam, along with the rest of the [Dark Fources/Jedi Knight series](http://store.steampowered.com/sub/2103/))
+1. Buying the game gets you all the assets. ([Jedi Academy](http://store.steampowered.com/app/6020/?snr=1_7_15__13) is avaliable on steam, along with the rest of the [Dark Forces/Jedi Knight series](http://store.steampowered.com/sub/2103/))
 2. The demo's files might work with some tinkering.
 3. Open replacements for the assets could be created.
 
