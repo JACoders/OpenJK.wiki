@@ -1,0 +1,1 @@
+This page will serve as an overview for the singleplayer portion of the game, which is encapsulated in jasp.exe, jk2gamex86.dll, and jagamex86.dll.
