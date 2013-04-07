@@ -22,3 +22,6 @@ Serverside does not have a vmMain. This role is fulfilled by game_export_t, whic
 
 ## AI
 AI is a bit tricky. It's fairly extensive in SP, more so than in MP. Each AI class (ie, CLASS_TAVION) has its own properties which set it as unique. However, not all AI classes have their own file! Most of the Jedi classes are kept in AI_Jedi.cpp, while most shooter types are kept in AI_Stormtrooper.cpp. The more unique AIs (ie, Galak's Mech Suit, Howlers, and Rancors) are kept aside in their own files.
+
+## The savegame
+Most of the savegame's loading, parsing, saving, etc is all done within jasp.exe, in sv_savegame.cpp. But you can however pass in new values which are able to be saved, through the use of game_import_t calls.
