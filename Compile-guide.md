@@ -13,12 +13,13 @@ Open the code/JediAcademy.sln using Visual Studio. Set your desired settings (De
 **Caution:** Singleplayer will give you assertion failures for missing shaders, which is quite common. Just hit ignore on them.
 
 ### Multiplayer
-Open the codemp/JKA_MP.sln using Visual Studio. Set your desired settings (Debug/Release), and hit Build Solution. It should now compile and be usable. It'll be located in codemp/Debug or codemp/Release, accordingly.
+Open the codemp/OpenJK.sln using Visual Studio. Set your desired settings (Debug/Release), and hit Build Solution. It should now compile and be usable. It'll be located in ../build/
 
 # Macintosh
 Currently no Macintosh info. It is in the works, we are waiting for Aspyr/more info. Stay tuned.
 
 # Linux
 Currently no information yet, Linux hasn't been compiled for yet. We'll need SDL for Linux first, and the CMake project part fixed.
+exidl has a branch with linuxjampded and soon linux client.
 
 # Other Platforms
