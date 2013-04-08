@@ -33,7 +33,6 @@ The game also has a number of useful tools for it:
 * StringEd (localization utility) - NO SOURCE CODE. The app was never released either.
 * IBIZE (script compiler) - On this repo
 * lipthing2 (not used)
-* goblib (XBOX archiving) - On this repo
 * EffectsEd (effect editor) - NO SOURCE CODE. Tool released as part of 2003 SDK.
 * ModView (GHOUL2 model viewer) - On this repo
 * Assimilate (.xsi -> .glm converter) - On this repo
