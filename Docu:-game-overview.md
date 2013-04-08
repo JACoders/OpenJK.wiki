@@ -12,7 +12,7 @@ For the Multiplayer, there are four components:
 
 * The engine, jamp.exe. This contains all the rendering, sound, networking code etc. It then loads the game code from the other components.
 * The server game code, jampgamex86.dll, mostly located in codemp/game.
-* The client game code, jampcgamex86.dll, mostly located in codemp/cgame.
+* The client game code, cgamex86.dll, mostly located in codemp/cgame.
 * The UI code, uix86.dll, mostly located in codemp/ui.
 
 The assets and DLLs are usually loaded from the base/ directory, but you can load a mod in a different directory that will shadow existing files in the virtual filesystem, meaning you can change the DLLs to modify how the game plays. The code for the DLLs has been available for a long time in the form of the MP SDK and multiple mods have been created using it, for example Lugormod. The engine however has been closed source for almost ten years.
