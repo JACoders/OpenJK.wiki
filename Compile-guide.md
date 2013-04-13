@@ -3,45 +3,18 @@ Download the code off of this repository (or fork it, if you would like to contr
 
 # Using CMake
 
-## Singleplayer
+**Note**: There is no proper CMake support for the JK2SP Mod (from codeJK2) yet.
 
-There is no singleplayer support for CMake yet
+CMake is a cross-platform makefile generator. Using CMake you can create Visual Studio projects for Windows, or mingw32 Makefiles should you prefer those, and Makefiles for Linux and so on. So how do you use it?
 
-## Multiplayer
+1. Get [CMake](http://www.cmake.org/) for your platform.
+2. Get the OpenJK code.
+3. Get the dependencies. In Windows, they're included. (Although external version of the libraries can be used.) Otherwise, consult the Readme for a list of required libraries, like zlib and OpenAL.
+4. Create a build folder. This is so you can easily clean up the generated files, since there's no `cmake clean`: `mkdir build`
+5. Run cmake in said directory. First, enter it via `cd build`. Then, run cmake. You'll need to supply a couple of parameters - firstly, you can set the Generator, i.e. what kind of makefile/project you'd like to be generated, via `-G <generator-name>`. For a list of available generators see `cmake -h`. You'll also need to provide the location you downloaded OpenJK to. If you've created the build directory inside that folder, that'll be `..`. Lastly, you can set various options, most importantly which projects should be generated. This is done via `-D <option name>=<value>`, though it's much easier to just enter interactive mode via `-i`. Your selections will be cached.
 
-Get [CMake](http://www.cmake.org/) for your platform. If you're not Windows, you'll also need zlib and OpenAL dev packages.
-
-Then, open a command line in the folder you downloaded OpenJK to (that folder should contain the Readme.md) and enter
-
-    mkdir build
-
-That will create a folder called build where you'll create the Makefile/Projects in. This is so they don't get put in the source directories and can be easily removed later. You only need to do this once, for obvious reasons.
-
-    cd build
-
-Open said directory.
-
-    cmake ..
-    cmake -G "Visual Studio 10" ..
-    cmake -D CMAKE_INSTALL_PREFIX:PATH=/usr ..
-
-Then you'll want something along the lines of this. The first one is the simplest version - tell CMake to use the CMakeLists.txt from the parent directory (".."). You can specify a generator to use (i.e. what kind of Oroject/Makefile you'd like) using *-G <generator-name>* - for a list of available generators use
-
-    cmake -h
-
-Lastly, you can create cmake cache entries using *-D<var>:<type>=<value>* - those will be remembered for future runs. The *CMAKE_INSTALL_PREFIX* defines where to put the stuff when you do the equivalent of
-
-    make install
-
-for your build environment.
-
-So for a full build on Linux it could look something like this:
-
-    mkdir build
-    cd build
-    cmake -D CMAKE_INSTALL_PREFIX:PATH=/home/jedi/games/OpenJK/GameData ..
-    make
-    make install
+   So in the end you'll have something like this: `cmake -G "Visual Studio 10" -i ..`
+6. This will generate the the requested makefile/project, which you can then use as usual. In the example above, the next step would be opening the generated *OpenJK.sln* with Visual Studio and building as usual.
 
 # Windows
 
