@@ -1,18 +1,5 @@
 The source code for OpenJK, which includes Jedi Outcast and Jedi Academy, can be downloaded from the git repository `git@github.com:Razish/OpenJK.git`. Alternatively, you can fork our project if you would like to contribute back! Either way, you **must** adhere to the GNU GPLv2 license, under which the original Jedi Outcast/Jedi Academy source was licensed. This means any changes to the code must be publicly available.
 
-# Requirements
-There are additional requirements to build OpenJK.
-
-## Windows
-* Microsoft Visual Studio 2008 or later
-
-## Linux
-* make
-* gcc 4
-
-## Mac OS X
-* Xcode + build tools
-
 # Generating project files
 We use CMake as our cross-platform makefile generator. This allows us to maintain a single set of project files, and have CMake generate the Visual Studio solution, Makefile, or Xcode project files for us. The following instructions explain how to use CMake.
 
