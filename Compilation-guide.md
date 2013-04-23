@@ -9,6 +9,11 @@ We use CMake as our cross-platform makefile generator. This allows us to maintai
 4. In the `build` folder, run `cmake ..`. The project/make files will now be generated for you for your platform's primary build tool. If you wish to use a different generator to generate different project/makefiles (e.g., generating mingw32 makefiles on Windows), you can specify a generator using the `-G` flag: `cmake .. -G <generator-name>`. A list of generators can be found by typing `cmake -h`.
 5. The generated project/makefile can be found in the `build` directory.
 
+## Linux/Mac OS X CMake notes
+
+* If you wish to build on 64-bit Linux, you should force it to build 32-bit for now, by adding the CMake flags `-DCMAKE_CXX_FLAGS=-m32 -DCMAKE_C_FLAGS=-m32 -DCMAKE_SHARED_LINKER_FLAGS=-m32 -DCMAKE_SIZEOF_VOID_P=4`.
+* If you wish to build on Mac OS X, you should force it to build 32-bit and to use gcc rather than clang, by adding to the CMake commands `-DCMAKE_CXX_FLAGS="-m32 -fasm-blocks" -DCMAKE_C_FLAGS=-m32 -DCMAKE_SHARED_LINKER_FLAGS=-m32 -DCMAKE_CXX_COMPILER=g++ -DCMAKE_SIZEOF_VOID_P=4`.
+
 # Compiling
 Compiling the source code depends on the project/makefile generated. Instructions for the main build tool on each supported platform are supplied below.
 
