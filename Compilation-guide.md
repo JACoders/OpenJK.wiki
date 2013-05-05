@@ -33,7 +33,7 @@ Note:  If you're running a 64-bit system, setting up the proper 32-bit dependenc
 
 1. Before building, install the following system dependencies:
 
-`sudo apt-get install build-essential cmake git libopenal libopenal-dev nasm zlib1g-dev`
+`sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev`
 
 2. Install SDL2 and its development files
 
