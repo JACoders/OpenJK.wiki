@@ -43,7 +43,7 @@ sudo apt-get install mercurial
 ```
 then clone the SDL 2 repository:
 ```
-git clone http://hg.libsdl.org/SDL
+hg clone http://hg.libsdl.org/SDL
 ```
 then change directory into the SDL directory and build the package
 ```
