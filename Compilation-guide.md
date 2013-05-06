@@ -33,7 +33,7 @@ Note:  If you're running a 64-bit system, setting up the proper 32-bit dependenc
 
 1. Before building, install the following system dependencies:
 ```
-sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev
+sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev mercurial debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
 ```
 2. Install SDL2 and its development files
 
@@ -43,11 +43,11 @@ sudo apt-get install mercurial
 ```
 then clone the SDL 2 repository:
 ```
-hg clone http://hg.libsdl.org/SDL
+hg clone http://hg.libsdl.org/SDL SDL2
 ```
 then change directory into the SDL directory and build the package
 ```
-cd SDL
+cd SDL2
 dpkg-buildpackage
 ```
 If all dependencies were met, you should have several libsdl2 .deb packages.  Install them with:
@@ -57,7 +57,8 @@ sudo dpkg -i libsdl2*.deb
 ```
 3. With SDL2 installed, you're ready to clone the OpenJK repository
 ```
-git clone http://github.org/Razish/OpenJK
+git clone http://github.org/Razish/OpenJK OpenJK
+cd OpenJK
 ```
 4. Create a build directory and go into it.
 ```
@@ -66,7 +67,7 @@ cd build
 ```
 5. Run cmake to generate your makefiles and select components to build
 ```
-cmake -G "Unix Makefiles" -i ../OpenJK
+cmake -G "Unix Makefiles" -i ../
 ```
 Enter ON or OFF to the prompts (they default to ON so you can just hit Enter at each prompt to build everything).  This will produce a makefile.  To compile, run make -jX, where X is the number of cores/threads your computer supports.  For instance, on a quad-core i7 with hyper threading, enter -j8.
 ```
