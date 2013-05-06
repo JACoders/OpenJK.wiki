@@ -79,13 +79,13 @@ $ mkdir build
 $ cd build
 ```
 
-Run cmake to generate your _makefiles_ and select which components to build (e.g. SP engine, MP engine, MP dedicated server)
+Run `cmake` to generate your _makefiles_ and select which components to build (e.g. SP engine, MP engine, MP dedicated server)
 ```bash
 $ cmake -G "Unix Makefiles" -i ../
 ```
 
 Enter ON or OFF to the prompts (they default to ON so you can just hit Enter at each prompt to build everything). This will produce a makefile.  
-To compile, run make -jX, where X is the number of cores/threads your computer supports. For instance, on a quad-core i7 with hyper threading, enter -j8.
+To compile, run `make -jX`, where X is the number of cores/threads your computer supports. For instance, on a quad-core i7 with hyper threading, enter -j8.
 ```bash
 $ make -j8
 ```
