@@ -28,53 +28,68 @@ Compiling the source code depends on the project/makefile generated. Instruction
 * Run `make` from the `build` folder.
 * Built files can be found in the same folder?
 
-## Ubuntu and Debian 32-bit step-by-step
+
+# Ubuntu and Debian 32-bit step-by-step
 Note:  If you're running a 64-bit system, setting up the proper 32-bit dependencies and adding the 32-bit build flags can be messy.  If possible, I recommend setting up a virtual machine with a 32-bit version of the distro you're running and using that to build.
 
-1. Before building, install the following system dependencies:
-```
-sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev
-```
-2. Install SDL2 and its development files
 
-There are multiple ways to do this.  You can build from source or use a PPA.  Building from source works with all Debian-based distros.  To do this, first install mercurial:
+### 1. Install OpenJK dependencies ###
+```bash
+$ sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev
 ```
-sudo apt-get install mercurial
+
+From here on, we'll assume you're in your 'projects' directory.  
+**_If you only wish to compile the dedicated server, skip to step 3._**
+
+
+### 2. Install SDL2 and its development files ###
+
+You can build SDL from source or use a PPA. Building from source works with all Debian-based distros.  
+To do this, first install mercurial and the SDL2 dependencies
+```bash
+$ sudo apt-get install mercurial
+$ sudo apt-get install debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
 ```
-install the SDL2 dependencies
+
+clone the SDL2 repository:
+```bash
+$ hg clone http://hg.libsdl.org/SDL SDL2
 ```
-sudo apt-get install debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
+
+then change directory into the SDL2 directory and build the package
+```bash
+$ cd SDL2
+$ dpkg-buildpackage
 ```
-clone the SDL 2 repository:
+
+If all dependencies were met, you should have several libsdl2 .deb packages.  
+Install them with:
+```bash
+$ cd ..
+$ sudo dpkg -i libsdl2*.deb
 ```
-hg clone http://hg.libsdl.org/SDL SDL2
+
+
+### 3. Clone the OpenJK repository and create build files ###
+
+```bash
+$ git clone http://github.org/Razish/OpenJK OpenJK
+$ cd OpenJK
+$ mkdir build
+$ cd build
 ```
-then change directory into the SDL directory and build the package
+
+Run cmake to generate your _makefiles_ and select which components to build (e.g. SP engine, MP engine, MP dedicated server)
+```bash
+$ cmake -G "Unix Makefiles" -i ../
 ```
-cd SDL2
-dpkg-buildpackage
+
+Enter ON or OFF to the prompts (they default to ON so you can just hit Enter at each prompt to build everything). This will produce a makefile.  
+To compile, run make -jX, where X is the number of cores/threads your computer supports. For instance, on a quad-core i7 with hyper threading, enter -j8.
+```bash
+$ make -j8
 ```
-If all dependencies were met, you should have several libsdl2 .deb packages.  Install them with:
-```
-cd ..
-sudo dpkg -i libsdl2*.deb
-```
-3. With SDL2 installed, you're ready to clone the OpenJK repository
-```
-git clone http://github.org/Razish/OpenJK OpenJK
-cd OpenJK
-```
-4. Create a build directory and go into it.
-```
-mkdir build
-cd build
-```
-5. Run cmake to generate your makefiles and select components to build
-```
-cmake -G "Unix Makefiles" -i ../
-```
-Enter ON or OFF to the prompts (they default to ON so you can just hit Enter at each prompt to build everything).  This will produce a makefile.  To compile, run make -jX, where X is the number of cores/threads your computer supports.  For instance, on a quad-core i7 with hyper threading, enter -j8.
-```
-make -j8
-```
-This should build everything.  Move the compiled .so files and the .i386 binaries to a folder with your JKA base folder, move all the .so's except rd-vanilla.so into base, and launch the game with one of the .i386 binaries.  If you were using a virtual machine to compile, copy the compiled .so's and .i386's out of the VM to your native OS or to another machine running Linux.  Virtual machines almost always lack the graphics drivers required to play the game directly.
+
+This should build everything.  
+Move the compiled .so files and the .i386 binaries to a folder with your JKA base folder, move all the .so's except rd-vanilla.so into base, and launch the game with one of the .i386 binaries.  
+If you were using a virtual machine to compile, copy the compiled .so's and .i386's out of the VM to your native OS or to another machine running Linux. Virtual machines almost always lack the graphics drivers required to play the game directly.
