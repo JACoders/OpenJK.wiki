@@ -33,7 +33,7 @@ Note:  If you're running a 64-bit system, setting up the proper 32-bit dependenc
 
 1. Before building, install the following system dependencies:
 ```
-sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev mercurial debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
+sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev
 ```
 2. Install SDL2 and its development files
 
@@ -41,7 +41,11 @@ There are multiple ways to do this.  You can build from source or use a PPA.  Bu
 ```
 sudo apt-get install mercurial
 ```
-then clone the SDL 2 repository:
+install the SDL2 dependencies
+```
+sudo apt-get install debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
+```
+clone the SDL 2 repository:
 ```
 hg clone http://hg.libsdl.org/SDL SDL2
 ```
