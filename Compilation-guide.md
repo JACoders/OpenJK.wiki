@@ -38,8 +38,7 @@ Note:  If you're running a 64-bit system, setting up the proper 32-bit dependenc
 $ sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev
 ```
 
-From here on, we'll assume you're in your 'projects' directory.  
-**_If you only wish to compile the dedicated server, skip to step 3._**
+From here on, we'll assume you're in your 'projects' directory.
 
 
 ### 2. Install SDL2 and its development files ###
