@@ -13,7 +13,7 @@ We use CMake as our cross-platform makefile generator. This allows us to maintai
 
 * Building on Linux or Mac OS X requires SDL2.
 * If you wish to build on 64-bit Linux, you should force it to build 32-bit for now, by adding the CMake flags `-DCMAKE_CXX_FLAGS=-m32 -DCMAKE_C_FLAGS=-m32 -DCMAKE_SHARED_LINKER_FLAGS=-m32 -DCMAKE_SIZEOF_VOID_P=4`
-* If you wish to build on Mac OS X, you should force it to build 32-bit and to use gcc rather than clang, by adding to the CMake commands `-DCMAKE_CXX_FLAGS="-m32 -fasm-blocks" -DCMAKE_C_FLAGS=-m32 -DCMAKE_SHARED_LINKER_FLAGS=-m32` `-DCMAKE_CXX_COMPILER=g++ -DCMAKE_SIZEOF_VOID_P=4`
+* If you wish to build on Mac OS X, you should force it to build 32-bit, by adding to the CMake commands `-DCMAKE_OSX_ARCHITECTURES=i386`
 
 # Compiling
 Compiling the source code depends on the project/makefile generated. Instructions for the main build tool on each supported platform are supplied below.
