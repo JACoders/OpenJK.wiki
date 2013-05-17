@@ -35,7 +35,7 @@ Note:  If you're running a 64-bit system, setting up the proper 32-bit dependenc
 
 ### 1. Install OpenJK dependencies ###
 ```bash
-$ sudo apt-get install build-essential cmake git libopenal1 libopenal-dev nasm zlib1g-dev
+$ sudo apt-get install build-essential cmake git libopenal-dev nasm zlib1g-dev
 ```
 
 From here on, we'll assume you're in your 'projects' directory.
@@ -43,7 +43,20 @@ From here on, we'll assume you're in your 'projects' directory.
 
 ### 2. Install SDL2 and its development files ###
 
-You can build SDL from source or use a PPA. Building from source works with all Debian-based distros.  
+SDL2 packages are available in Debian testing (jessie) and Ubuntu 13.10 (saucy), and for earlier Ubuntu releases from a PPA.
+
+Adding the PPA on Ubuntu 12.04 LTS, 12.10, and 13.04:
+```bash
+$ sudo add-apt-repository ppa:rtandy/sdl2
+$ sudo apt-get update
+```
+
+Installing the SDL2 development package:
+```bash
+$ sudo apt-get install libsdl2-dev
+```
+
+Alternatively, you can build SDL2 from source. Building from source works with all Debian-based distros.  
 To do this, first install mercurial and the SDL2 dependencies
 ```bash
 $ sudo apt-get install mercurial
