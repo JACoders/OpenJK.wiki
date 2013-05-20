@@ -28,6 +28,11 @@ Compiling the source code depends on the project/makefile generated. Instruction
 * Run `make` from the `build` folder.
 * Built files can be found in the same folder?
 
+# Ubuntu and Debian 64-bit notes
+You will need the following packages to be installed in addition to those mentioned in the guide below. Please note that X.Org -dev packages are not multiarch compatible at this moment. (http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=689088)
+```bash
+sudo apt-get install libc6:i386 libgcc1:i386 gcc-4.8-base:i386 libstdc++5:i386 libstdc++6:i386 gcc-multilib g++-multilib libopenal-dev:i386 libsdl2-dev libsdl2-2.0-0:i386 ia32-libs
+```
 
 # Ubuntu and Debian 32-bit step-by-step
 Note:  If you're running a 64-bit system, setting up the proper 32-bit dependencies and adding the 32-bit build flags can be messy.  If possible, I recommend setting up a virtual machine with a 32-bit version of the distro you're running and using that to build.
@@ -38,16 +43,16 @@ Note:  If you're running a 64-bit system, setting up the proper 32-bit dependenc
 $ sudo apt-get install build-essential cmake git libopenal-dev nasm zlib1g-dev
 ```
 
-From here on, we'll assume you're in your 'projects' directory.
+From here on, we'll assume you are in your 'projects' directory.
 
 
 ### 2. Install SDL2 and its development files ###
 
-SDL2 packages are available in Debian testing (jessie) and Ubuntu 13.10 (saucy), and for earlier Ubuntu releases from a PPA.
+SDL2 packages are available in Debian testing (jessie) and Ubuntu 13.10 (saucy), and for earlier Ubuntu releases from the Mir staging PPA.
 
 Adding the PPA on Ubuntu 12.04 LTS, 12.10, and 13.04:
 ```bash
-$ sudo add-apt-repository ppa:rtandy/sdl2
+$ sudo add-apt-repository ppa:mir-team/staging
 $ sudo apt-get update
 ```
 
