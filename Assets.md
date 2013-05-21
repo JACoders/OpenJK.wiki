@@ -8,4 +8,4 @@ There are basically 2 ways of getting around that:
 
 ## OpenJKAssets
 
-The MP assets are currently being remade, at least enough to have a standalone playable game. See [this PiratePad](www.piratepad.net/OpenJKAssets) or contribute at [the OJKA Github ](www.github.com/pande/JKOpenAssets.git)
+The MP assets are currently being remade, at least enough to have a standalone playable game. See www.piratepad.net/OpenJKAssets or contribute at www.github.com/pande/JKOpenAssets.git
