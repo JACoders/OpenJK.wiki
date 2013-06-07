@@ -40,7 +40,7 @@ Note:  If you're running a 64-bit system, setting up the proper 32-bit dependenc
 
 ### 1. Install OpenJK dependencies ###
 ```bash
-$ sudo apt-get install build-essential cmake git libopenal-dev nasm zlib1g-dev
+$ sudo apt-get install build-essential cmake git libopenal-dev zlib1g-dev
 ```
 
 From here on, we'll assume you are in your 'projects' directory.
