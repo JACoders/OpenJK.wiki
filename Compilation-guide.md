@@ -64,36 +64,24 @@ $ sudo apt-get install libsdl2-dev
 Alternatively, you can build SDL2 from source. Building from source works with all Debian-based distros.  
 To do this, first install mercurial and the SDL2 dependencies
 ```bash
-$ sudo apt-get install mercurial
-$ sudo apt-get install debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
+$ sudo apt-get install mercurial debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
 ```
 
-clone the SDL2 repository:
+clone the SDL2 repository, build it and install it:
 ```bash
 $ hg clone http://hg.libsdl.org/SDL SDL2
-```
-
-then change directory into the SDL2 directory and build the package
-```bash
 $ cd SDL2
-$ dpkg-buildpackage
+$ mkdir build && cd build
+$ ../configure
+$ make && sudo make install
 ```
-
-If all dependencies were met, you should have several libsdl2 .deb packages.  
-Install them with:
-```bash
-$ cd ..
-$ sudo dpkg -i libsdl2*.deb
-```
-
 
 ### 3. Clone the OpenJK repository and create build files ###
 
 ```bash
 $ git clone http://github.org/Razish/OpenJK OpenJK
 $ cd OpenJK
-$ mkdir build
-$ cd build
+$ mkdir build && cd build
 ```
 
 Run `cmake` to generate your _makefiles_ and select which components to build (e.g. SP engine, MP engine, MP dedicated server)
@@ -108,5 +96,11 @@ $ make -j8
 ```
 
 This should build everything.  
-Move the compiled .so files and the .i386 binaries to a folder with your JKA base folder, move all the .so's except rd-vanilla.so into base, and launch the game with one of the .i386 binaries.  
-If you were using a virtual machine to compile, copy the compiled .so's and .i386's out of the VM to your native OS or to another machine running Linux. Virtual machines almost always lack the graphics drivers required to play the game directly.
+Move the compiled .so files and the .i386/.x86_64 binaries to a folder with your JKA base folder, move all the .so's except rd-vanilla.so into base, and launch the game with one of the .i386/.x86_64 binaries.  
+If you set the install path in CMake, you could use:
+```bash
+$ make install
+```
+
+If you were using a virtual machine to compile, copy the compiled .so's and .i386/.x86_64's out of the VM to your native OS or to another machine running Linux.  
+Virtual machines almost always lack the graphics drivers required to play the game directly.
