@@ -79,7 +79,7 @@ $ make && sudo make install
 ### 3. Clone the OpenJK repository and create build files ###
 
 ```bash
-$ git clone http://github.org/JACoders/OpenJK OpenJK
+$ git clone https://github.com/JACoders/OpenJK OpenJK
 $ cd OpenJK
 $ mkdir build && cd build
 ```
