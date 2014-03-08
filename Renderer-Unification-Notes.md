@@ -6,6 +6,13 @@ In general: There are differences between SP and MP so at startup a mode should 
 
 * differing enums. They could be translated at runtime.
 * differing structs. They could be translated at runtime.
+* differing functions, like Z_Malloc. Could possibly translate?
+
+**Differences**:
+
+Differences that I don't know if they'll be problems? I need to investigate/ask about these.
+
+* Z_Malloc vs Hunk_Alloc? See e.g. ParseFlare() in tr_bsp.
 
 **Missing features**:
 
@@ -14,3 +21,8 @@ Things that MP has but SP lacks and vice-versa. A unified renderer would have th
 * SP has Light Amplifying goggles
 * SP has r_debugStyle
 * SP has viewfog, presumably for LA goggles fog?
+* MP shares Ghoul 2 instances between client and server
+* SP has (different?) flares (?)
+* MP has avidemo
+* SP has save game images
+* MP has sv_pure
