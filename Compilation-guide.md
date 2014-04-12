@@ -24,6 +24,8 @@ Compiling the source code depends on the project/makefile generated. Instruction
 * Build the solution.
 * Built files can be found in `build/<project name>/<build configuration>/`.
 
+**OpenJK makes use of some standard C/C++ headers which aren't available by default in older versions of Visual Studio. Please make sure you're running the latest version of Visual Studio!**
+
 ## Linux/Mac OS X
 * Run `make` from the `build` folder.
 * Built files can be found in the same folder?
