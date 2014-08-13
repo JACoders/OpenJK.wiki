@@ -8,9 +8,7 @@ No doubt, that if you are using Visual Studio, you will also want to debug using
 
 3. Select the Debugging option on the left, under Configuration Properties. In Command Arguments, you want to enter the following:
 ``+set fs_game OpenJK +set sv_pure 0 +set fs_basepath "C:/Games/JKA/GameData" +set r_fullscreen 0``
-You will want to change ``fs_basepath`` to be where you have the GameData folder on your own PC. Just make sure you don't have a slash at the end! You can also change ``fs_game``, which is the mod folder to use when loading the game, from OpenJK to your own mod folder name.
-
-In Working Directory, enter the same path as you did for ``fs_basepath``. Here's what it will look like:
+You will want to change ``fs_basepath`` to be where you have the GameData folder on your own PC. Just make sure you don't have a slash at the end! You can also change ``fs_game``, which is the mod folder to use when loading the game, from OpenJK to your own mod folder name. In Working Directory, enter the same path as you did for ``fs_basepath``. Here's what it will look like:
 ![](debugging2.png)
 And then click the OK button.
 
