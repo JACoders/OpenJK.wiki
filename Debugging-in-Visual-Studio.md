@@ -12,7 +12,6 @@ You will want to change ``fs_basepath`` to be where you have the GameData folder
 
 In Working Directory, enter the same path as you did for ``fs_basepath``. Here's what it will look like:
 ![](debugging2.png)
-
 And then click the OK button.
 
 4. The last final step is to right-click the project you just changed and select Set as Startup Project. This will be explained in just a second...
