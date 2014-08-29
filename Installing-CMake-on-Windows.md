@@ -1,4 +1,4 @@
-Once you've obtained the installation file from [www.cmake.org](CMake.org), there are a few steps to follow during the installation process so that it is set up correctly for working with OpenJK.
+Once you've obtained the installation file from [CMake.org](http://www.cmake.org), there are a few steps to follow during the installation process so that it is set up correctly for working with OpenJK.
 
 Upon running the installation, you will be presented with the introduction page which you can just hit next.  And then the license page which you must agree to.
 
