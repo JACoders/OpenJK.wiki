@@ -9,6 +9,7 @@ Some things to keep in mind with regards to SDL:
     * But the renderer certainly needs to create the GL context.
         * What if we want to write a D3D renderer? Would that require different window creation parameters? Could SDL even do that?
             * Screw D3D for now, all our current renderers and planned renderers are OpenGL.
+            * SDL supports D3D rendering on Windows.
 
 ## SP/MP Unification
 
