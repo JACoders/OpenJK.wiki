@@ -4,8 +4,3 @@ There are basically 2 ways of getting around that:
 
 1. Buying the game gets you all the assets. ([Jedi Academy](http://store.steampowered.com/app/6020/?snr=1_7_15__13) is avaliable on steam, along with the rest of the [Dark Forces/Jedi Knight series](http://store.steampowered.com/sub/2103/))
 2. The demo's files might work with some tinkering.
-
-
-## OpenJKAssets
-
-The MP assets are currently being remade, at least enough to have a standalone playable game. See www.piratepad.net/OpenJKAssets or contribute at www.github.com/pande/JKOpenAssets.git
