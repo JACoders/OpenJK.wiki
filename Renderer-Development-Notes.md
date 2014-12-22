@@ -4,12 +4,14 @@ Some things to keep in mind with regards to SDL:
 
 * SDL has to be dynamically linked so the global variables are shared between renderer and client
     * What does this mean for SDL versions? Presumably as long as they are ABI compatible it'll be fine?
+        * By moving window creation into engine, we can provide functions to the renderer to create a window. This way the renderer no longer needs to link to SDL.
 * SDL Input may only work when using an SDL window?
     * In that case, window creation should maybe not be left to the renderer?
     * But the renderer certainly needs to create the GL context.
         * What if we want to write a D3D renderer? Would that require different window creation parameters? Could SDL even do that?
             * Screw D3D for now, all our current renderers and planned renderers are OpenGL.
             * SDL supports D3D rendering on Windows.
+            * GL context is created at window creation time in the engine. Renderer passes a flag to the engine to say it is using GL (since GL is a bit odd with respect to context creation compared to D3D). This also has the added bonus of allowing D3D contexts to be created (though this would be handled in each respective renderer).
 
 ## SP/MP Unification
 
