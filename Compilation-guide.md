@@ -1,108 +1,111 @@
-The source code for OpenJK, which includes Jedi Outcast and Jedi Academy, can be downloaded from the git repository `git@github.com:JACoders/OpenJK.git`. Alternatively, you can fork our project if you would like to contribute back! Either way, you **must** adhere to the GNU GPLv2 license, under which the original Jedi Outcast/Jedi Academy source was licensed. This means any changes to the code must be publicly available.
+# Before we begin
+You will need the following applications installed on your system:
+* [CMake](http://www.cmake.org)
+* [Git](http://git-scm.com/)
+* C and C++ compiler of your choice
+
+# Getting the source code
+The source code for OpenJK, which includes Jedi Outcast and Jedi Academy, can be downloaded from the git repository:
+
+```
+$ git clone git@github.com:JACoders/OpenJK.git openjk
+```
+
+Alternatively, you can fork our project if you would like to contribute back! Either way, you **must** adhere to the GNU GPLv2 license, under which the original Jedi Outcast/Jedi Academy source was licensed. This means any changes to the code must be publicly available.
+
+# Getting the dependencies
+The following libraries are required to build OpenJK:
+* libjpeg
+* libpng
+* zlib
+* OpenGL
+* OpenAL (Windows only)
+* SDL2 (Linux and OS X only)
+
+## Windows
+For Windows builds, all the dependencies are provided with the source code.
+
+## Linux
+On Debian-based distros, the following command will download and install the required dependencies:
+```
+$ sudo apt-get install libjpeg8-dev libpng12-dev zlib1g-dev libsdl2-dev
+```
+
+There will be equivalent commands on other Linux distros.
+
+## OS X
+We recommend using a package manager similar [MacPorts](https://www.macports.org/) or [Homebrew](http://brew.sh/) to download and install the dependencies. Using Homebrew, you can use the following command:
+```
+$ brew install zlib libjpeg libpng
+```
+``zlib`` is installed as part of ``libpng``.
 
 # Generating project files
-We use CMake as our cross-platform makefile generator. This allows us to maintain a single set of project files, and have CMake generate the Visual Studio solution, Makefile, or Xcode project files for us. The following instructions explain how to use CMake.
+We use CMake as our cross-platform makefile generator. This allows us to maintain a single set of project files, and have CMake generate the Visual Studio solution, Makefile, or Xcode project files for us. CMake can be downloaded from the [CMake website](http://www.cmake.org), or through your package manager. Instructions for installing CMake [can be found here](https://github.com/JACoders/OpenJK/wiki/Installing-CMake-on-Windows).
 
-1. Get [CMake](http://www.cmake.org/) for your platform. [See here for steps on installing CMake on Windows](https://github.com/JACoders/OpenJK/wiki/Installing-CMake-on-Windows)
-2. Get the dependencies. In Windows, they're included (although external version of the libraries can be used.) Otherwise, consult the Readme for a list of required libraries, like zlib and OpenAL.
-3. Go to the folder where the OpenJK source code is located, and create a `build` folder.
-4. In the `build` folder, run `cmake ..`. The project/make files will now be generated for you for your platform's primary build tool. If you wish to use a different generator to generate different project/makefiles (e.g., generating mingw32 makefiles on Windows), you can specify a generator using the `-G` flag: `cmake .. -G <generator-name>`. A list of generators can be found by typing `cmake -h`.
-5. The generated project/makefile can be found in the `build` directory.
+There are three ways to run CMake:
 
-## Linux/Mac OS X CMake notes
+## CMake GUI (Windows, Linux and OS X)
+This method is recommended for people using Windows, or are new to CMake.
 
-* Building on Linux or Mac OS X requires SDL2.
-* If you wish to build on 64-bit Linux, you should force it to build 32-bit for now, by adding the CMake flags `-DCMAKE_CXX_FLAGS=-m32 -DCMAKE_C_FLAGS=-m32 -DCMAKE_SHARED_LINKER_FLAGS=-m32 -DCMAKE_SIZEOF_VOID_P=4`
-* If you wish to build on Mac OS X, you should force it to build 32-bit, by adding to the CMake commands `-DCMAKE_OSX_ARCHITECTURES=i386`
+1. Open CMake GUI
+2. In the "Where is the source code" text box, enter the path to the OpenJK source code.
+3. Copy and paste the patch into the "Where to build the binaries" text box, and add ``/build`` at the end of the path.
+4. Click the *Configure* button at the bottom-left of the window.
+5. Follow the on-screen instructions. If you don't know which compiler to use, then leave it as default.
+6. The window should now be filled with some settings. Edit the settings to suit your needs.  We highly recommend setting `CMAKE_INSTALL_PREFIX` to JKA's `GameData` folder to make running and testing easier later on. Hovering over each setting will give a description of what it does.
+7. Press the *Generate* button to generate the project files.
+8. The project files will be generated in the ``build/`` folder located in your OpenJK source folder.
+
+## CMake Curses (Linux and OS X)
+This method is recommended for people new to CMake and are comfortable using the terminal. On Linux, the curses GUI for CMake might need to be installed separately. For Debian-based distros, the package can be downloaded by running:
+```
+sudo apt-get install cmake-curses-gui
+```
+To create the project files:
+
+1. ``cd`` to the OpenJK source folder and run ``mkdir build``.
+2. ``cd build``
+3. ``ccmake ..`` (note the double c in ``ccmake``)
+  1. You can optionally provide the ``-G <generator name>`` option to specify what type of project file to generate. For example: ``ccmake -G Ninja ..`` will create project files for the [Ninja](http://martine.github.io/ninja/) build system. A list of generators can be found by running ``cmake`` (single c).
+4. Configure the project (press the C key), and then edit the settings to suit your needs. We highly recommend setting `CMAKE_INSTALL_PREFIX` to JKA's `GameData` folder to make running and testing easier later on.
+5. Generate the project (press the G key).
+6. Your project files will be created in the ``build/`` directory.
+7. Exit the GUI by pressing the E key.
+
+If you need to change any settings, run ``make edit_cache``, and the curses GUI will be shown again. Edit the settings, and generate the project again.
+
+## Using ``cmake`` directly
+This method is recommended for build scripts such as those used in automated builds or for experienced users who are comfortable with using the terminal, and know the flags to pass to CMake. The following commands will create the *build* directory, and generate the project files for the default generator. You should edit it for your specific needs.
+
+```
+cd $HOME/openjk
+mkdir build
+cd !$
+cmake ..
+```
 
 # Compiling
 Compiling the source code depends on the project/makefile generated. Instructions for the main build tool on each supported platform are supplied below.
 
 ## Windows
-* Open the `OpenJK.sln` file in the `build` folder.
-* Select the build configuration to use (Debug/Release/RelWithDebInfo/MinSizeRel).
-* Build the solution.
-* Built files can be found in `build/<project name>/<build configuration>/`.
+1. Open the `OpenJK.sln` file in the `build` folder.
+2. Select the build configuration to use (Debug/Release/RelWithDebInfo/MinSizeRel).
+3. Build the solution.
+4. Built files can be found in `build/<project name>/<build configuration>/`.
 
-**OpenJK makes use of some standard C/C++ headers which aren't available by default in older versions of Visual Studio. Please make sure you're running the latest version of Visual Studio!**
+> OpenJK makes use of some standard C/C++ headers which aren't available by default in older versions of Visual Studio. Please make sure you're running the [latest version of Visual Studio](http://www.visualstudio.com/en-us/news/vs2013-community-vs.aspx)!
 
-## Linux/Mac OS X
-* Run `make` from the `build` folder.
-* Built files can be found in the same folder?
+## Linux/OS X
+Simply run `make` from the `build` folder. On multicore CPUs, you can improve the speed of compilation by passing the `-j` option: ``make -jN``, Where `N` is the number of cores in your CPU.
 
-# Ubuntu and Debian 64-bit notes
-You will need the following packages to be installed in addition to those mentioned in the guide below. Please note that X.Org -dev packages are not multiarch compatible at this moment. (http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=689088)
-```bash
-sudo apt-get install libc6:i386 libgcc1:i386 gcc-4.8-base:i386 libstdc++5:i386 libstdc++6:i386 gcc-multilib g++-multilib libopenal-dev:i386 libsdl2-dev libsdl2-2.0-0:i386 ia32-libs
+This will be all the projects. Individual projects to be built can be specified by passing them as arguments to `make`:
 ```
-
-# Ubuntu and Debian 32-bit step-by-step
-Note:  If you're running a 64-bit system, setting up the proper 32-bit dependencies and adding the 32-bit build flags can be messy.  If possible, I recommend setting up a virtual machine with a 32-bit version of the distro you're running and using that to build.
-
-
-### 1. Install OpenJK dependencies ###
-```bash
-$ sudo apt-get install build-essential cmake git libopenal-dev zlib1g-dev libpng12-dev
+make openjk_sp.i386
 ```
+A list of projects can be found by running `make help`.
 
-From here on, we'll assume you are in your 'projects' directory.
+If you have set `CMAKE_INSTALL_PREFIX` correctly, running `make install` will copy all the built files into their correct places in your `GameData` folder, ready to run and test.
 
-
-### 2. Install SDL2 and its development files ###
-
-SDL2 packages are available in Debian testing (jessie) and Ubuntu 13.10 (saucy), and for earlier Ubuntu releases from the Mir staging PPA.
-
-Adding the PPA on Ubuntu 12.04 LTS, 12.10, and 13.04:
-```bash
-$ sudo add-apt-repository ppa:mir-team/staging
-$ sudo apt-get update
-```
-
-Installing the SDL2 development package:
-```bash
-$ sudo apt-get install libsdl2-dev
-```
-
-Alternatively, you can build SDL2 from source. Building from source works with all Debian-based distros.  
-To do this, first install mercurial and the SDL2 dependencies
-```bash
-$ sudo apt-get install mercurial debhelper dh-autoreconf libasound2-dev libgl1-mesa-dev libpulse-dev libudev-dev libdbus-1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxss-dev libxt-dev libxxf86vm-dev
-```
-
-clone the SDL2 repository, build it and install it:
-```bash
-$ hg clone http://hg.libsdl.org/SDL SDL2
-$ cd SDL2
-$ mkdir build && cd build
-$ ../configure
-$ make && sudo make install
-```
-
-### 3. Clone the OpenJK repository and create build files ###
-
-```bash
-$ git clone https://github.com/JACoders/OpenJK OpenJK
-$ cd OpenJK
-$ mkdir build && cd build
-```
-
-Run `cmake` to generate your _makefiles_ and select which components to build (e.g. SP engine, MP engine, MP dedicated server)
-```bash
-$ cmake -G "Unix Makefiles" -i ../
-```
-
-Enter ON or OFF to the prompts (they default to ON so you can just hit Enter at each prompt to build everything). This will produce a makefile.  
-To compile, run `make -jX`, where X is the number of cores/threads your computer supports. For instance, on a quad-core i7 with hyper threading, enter -j8.
-```bash
-$ make -j8
-```
-
-This should build everything.  
-Move the compiled .so files and the .i386/.x86_64 binaries to a folder with your JKA base folder, move all the .so's except rd-vanilla.so into base, and launch the game with one of the .i386/.x86_64 binaries.  
-If you set the install path in CMake, you could use:
-```bash
-$ make install
-```
-
-If you were using a virtual machine to compile, copy the compiled .so's and .i386/.x86_64's out of the VM to your native OS or to another machine running Linux.  
-Virtual machines almost always lack the graphics drivers required to play the game directly.
+# Linux and multiarch builds
+If you are attempting to build 32-bit binaries under 64-bit Linux, chances are you will be able to make use of multiarch support in most modern Linux distros. If you are having problems, then we suggest creating a 32-bit chroot and building inside of the chroot. This is what we do for our automated builds!
