@@ -76,10 +76,10 @@ To create the project files:
 2. ``cd build``
 3. ``ccmake ..`` (note the double c in ``ccmake``)
   1. You can optionally provide the ``-G <generator name>`` option to specify what type of project file to generate. For example: ``ccmake -G Ninja ..`` will create project files for the [Ninja](http://martine.github.io/ninja/) build system. A list of generators can be found by running ``cmake`` (single c).
-4. Configure the project (press the C key), and then edit the settings to suit your needs. We highly recommend setting `CMAKE_INSTALL_PREFIX` to JKA's `GameData` folder to make running and testing easier later on.
-5. Generate the project (press the G key).
+4. Configure the project (press the <kbd>C</kbd> key), and then edit the settings to suit your needs. We highly recommend setting `CMAKE_INSTALL_PREFIX` to JKA's `GameData` folder to make running and testing easier later on.
+5. Generate the project (press the <kbd>G</kbd> key).
 6. Your project files will be created in the ``build/`` directory.
-7. Exit the GUI by pressing the E key.
+7. Exit the GUI by pressing the <kbd>E</kbd> key.
 
 If you need to change any settings, run ``make edit_cache``, and the curses GUI will be shown again. Edit the settings, and generate the project again.
 
