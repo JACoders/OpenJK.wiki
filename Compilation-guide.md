@@ -4,6 +4,14 @@ You will need the following applications installed on your system:
 * [Git](http://git-scm.com/)
 * C and C++ compiler of your choice
 
+# Quick guide
+> If you are unfamiliar with CMake or Git, then skip this section.
+
+1. Get the source code.
+2. Get the dependencies (the libraries needed are listed under the *Getting the dependencies* section below)
+3. Run CMake to build the project files. Use the CMake GUI or curses GUI to get a list of all the options.
+4. Open the project files (if necessary), and compile!
+
 # Getting the source code
 The source code for OpenJK, which includes Jedi Outcast and Jedi Academy, can be downloaded from the git repository:
 
@@ -101,7 +109,7 @@ Simply run `make` from the `build` folder. On multicore CPUs, you can improve th
 
 This will be all the projects. Individual projects to be built can be specified by passing them as arguments to `make`:
 ```
-make openjk_sp.i386
+$ make openjk_sp.i386
 ```
 A list of projects can be found by running `make help`.
 
