@@ -107,7 +107,7 @@ Compiling the source code depends on the project/makefile generated. Instruction
 ## Linux/OS X
 Simply run `make` from the `build` folder. On multicore CPUs, you can improve the speed of compilation by passing the `-j` option: ``make -jN``, Where `N` is the number of cores in your CPU.
 
-This will be all the projects. Individual projects to be built can be specified by passing them as arguments to `make`:
+This will build all the projects. Individual projects can be built by passing the project names as arguments to `make`:
 ```
 $ make openjk_sp.i386
 ```
