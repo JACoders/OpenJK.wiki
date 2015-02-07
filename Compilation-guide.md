@@ -45,6 +45,7 @@ There will be equivalent commands on other Linux distros.
 We recommend using a package manager similar [MacPorts](https://www.macports.org/) or [Homebrew](http://brew.sh/) to download and install the dependencies. Using Homebrew, you can use the following command:
 ```
 $ brew install zlib libjpeg libpng
+$ brew install sdl2 --universal
 ```
 ``zlib`` is installed as part of ``libpng``.
 
