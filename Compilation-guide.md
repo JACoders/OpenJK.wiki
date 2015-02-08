@@ -28,7 +28,7 @@ The following libraries are required to build OpenJK:
 * zlib
 * OpenGL
 * OpenAL (Windows only)
-* SDL2 (Linux and OS X only)
+* SDL2
 
 ## Windows
 For Windows builds, all the dependencies are provided with the source code.
