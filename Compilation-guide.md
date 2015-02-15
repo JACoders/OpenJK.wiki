@@ -16,7 +16,7 @@ You will need the following applications installed on your system:
 The source code for OpenJK, which includes Jedi Outcast and Jedi Academy, can be downloaded from the git repository:
 
 ```
-$ git clone git@github.com:JACoders/OpenJK.git openjk
+$ git clone https://github.com/JACoders/OpenJK.git openjk
 ```
 
 Alternatively, you can fork our project if you would like to contribute back! Either way, you **must** adhere to the GNU GPLv2 license, under which the original Jedi Outcast/Jedi Academy source was licensed. This means any changes to the code must be publicly available.
