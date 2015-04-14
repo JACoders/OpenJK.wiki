@@ -27,7 +27,7 @@ Save - Save your script under it's current name
 Save As... - Name and save your script  
 
 **Application**  
-Preferences - Brings up the list of directories BehavEd should look fo certain files in.  
+Preferences - Brings up the list of directories BehavEd should look for certain files in.  
 About... - Some information about BehavEd  
 Exit - Quit BehavEd  
 
@@ -227,7 +227,7 @@ Affect ( "Fred", FLUSH )
 print( "Damn you to Hell, Fred!" )
 ```
 
-This will not wait until Fred is done talking before printing "Damn you to Hell, Fred!". What will happen is something like this:
+This will _not_ wait until Fred is done talking before printing "Damn you to Hell, Fred!". What will happen is something like this:
 
 "Hello, Fred!"  
 "Damn you to Hell, Fred!"  
@@ -250,9 +250,9 @@ wait( 2000 )
 print( "Damn you to Hell, Fred!" )
 ```
 
-The reason you wait two seconds is because you and Fred are now running your scripts simultaneously. You have to wait for the one second before Fred speaks and wait another second before you speak.
+The reason you wait _two_ seconds is because you and Fred are now running your scripts simultaneously. You have to wait for the one second before Fred speaks and wait another second before you speak.
 
-This is a very important rule and is easy to forget. Always remember: affects are not executed in the script you are running, they are shoved onto another entity for them to execute!
+This is a very important rule and is easy to forget. Always remember: _affects are not executed in the script you are running, they are shoved onto another entity for them to execute!_
 
 **run** - this command is used to run another script from inside a current script.
 
@@ -421,10 +421,10 @@ print( "Hello yourself! )
 
 You can also wait for sounds played on CHAN_VOICE_ATTEN and CHAN_VOICE_GLOBAL channels. You cannot wait for sounds played on any of the other channels.
 
-**Brush Manipulation Commands**
+### Brush Manipulation Commands
 (move, rotate)
 
-The **move** command will make a brush move from a specified coordinate to a second coordinate over a certain amount of milliseconds, like so:
+The "move" command will make a brush move from a specified coordinate to a second coordinate over a certain amount of milliseconds, like so:
 
 `move (<0 0 0>, <0 0 1000>, 1000 )`
 
@@ -446,7 +446,7 @@ Turns brush's yaw to 90 over 1 second.
 
 Note that a duration of 0 will make the brush turn/move to its new angles/position instantly.
 
-### CAMERA Commands
+### Camera Commands
 (enable, disable, move, pan, zoom, roll, follow, track, distance, fade, shake, path)
 
 The "camera" commands are used for cinematics: scripted events in which the player's POV changes to a camera view, like a movie.
@@ -459,7 +459,7 @@ The "camera" commands are used for cinematics: scripted events in which the play
 
 `camera( MOVE, <0 0 0>, 0 )`
 
-moves the camera to the coordinates <0 0 0>, the origin of the world
+moves the camera to the coordinates \<0 0 0\>, the origin of the world
 
 `camera( MOVE, tag( "cameraSpot1", ORIGIN ), 0 )`
 
@@ -479,7 +479,7 @@ The general format is:
 
 `Camera( PAN, <0 0 0>, <0 0 0>, 0 )`
 
-The vector's values are: <pitch yaw roll>
+The vector's values are: \<pitch yaw roll\>
 
 The destinationAngle is the final angle you intend to finish at. The panDirection is the direction you wish each axis to move in. Any value is valid, but it will only look to see if each axis' direction is positive or negative. A value of zero will make the camera find the shortest direction to pan in to reach the destinationAngle.
 
