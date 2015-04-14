@@ -863,9 +863,9 @@ SET_LOCATION*		trigger msg		What trigger_location you're in - Can only be gotten
 SET_ANIM_UPPER*				Anim Table		Animation for upper half of current entity model.
 SET_ANIM_LOWER* 			Anim Table		Animation for the lower half of the entity model.
 SET_ANIM_BOTH* 				Anim Table		Animation for entity’s upper and lower models.
-SET_ANIM_HOLDTIME_LOWER*	int			Amount of time (milliseconds) the lower animation should be played.  –1 = forever.
-SET_ANIM_HOLDTIME_UPPER*	int			Amount of time (milliseconds) the upper animation should be played.  –1 = forever.
-SET_ANIM_HOLDTIME_BOTH*		int			Amount of time (milliseconds) the upper and lower animations should be played. –1 = forever.
+SET_ANIM_HOLDTIME_LOWER*	int				Amount of time (milliseconds) the lower animation should be played.  –1 = forever.
+SET_ANIM_HOLDTIME_UPPER*	int				Amount of time (milliseconds) the upper animation should be played.  –1 = forever.
+SET_ANIM_HOLDTIME_BOTH*		int				Amount of time (milliseconds) the upper and lower animations should be played. –1 = forever.
 SET_FACEAUX					float			Set face to Aux expression for number of seconds
 SET_FACEBLINK				float			Set face to Blink expression for number of seconds
 SET_FACEBLINKFROWN			float			Set face to Blinkfrown expression for number of seconds
@@ -886,95 +886,105 @@ SET_SCALE					float			Scale the entity model
 
 **Behavioral :**
 
-`SET_BEHAVIORSTATE	bState Table	Sets the active behavior state of the entity.  See Behavior State Table for a list of possible bStates.`  
-`SET_DEFAULTBSTATE	bState Table 	Sets behavior state to run if behavior state is default/cleared somehow.`  
-`SET_TEMPBEHAVIOR		bState Table	Sets behavior state to use temporarily, once cleared, the entity will use it’s normal behavior state.`  
-`SET_AGGRESSION		int		How likely NPC is to fire.  Value 1(min) – 5(max), same as the NPC stat in NPCs.cfg.`  
-`SET_AIM			int 		How accurate NPC’s aim is.  Value 1(min) – 5 (max), same as the NPC stat in NPCs.cfg.`  
-`SET_VIGILANCE		float		Set vigilance for entity, how often entity checks for enemy – 0 = never, 1 = every frame.`  
-`SET_IGNOREPAIN		”true/false” 	Entity does not react to pain at all.`  
-`SET_IGNOREENEMIES	“true/false”	Pay no attention to enemies`  
-`SET_IGNOREALERTS,//## %t="BOOL_TYPES" # Do not get enemy set by allies in area(ambush)`  
-`SET_DONTSHOOT		”true/false”	No one will shoot at current entity`  
-`SET_DONTFIRE		”true/false”	Current entity won’t fire weapon`  
-`SET_NOTARGET		”true/false”	No one will target current entity as an enemy.`  
-`SET_SHIELDS			“true/false”	NOT IMPLEMENTED`  
-`SET_ALT_FIRE		”true/false”	Force NPC to use altfire when shooting`  
-`SET_NO_RESPONSE		”true/false”	NPCs will do generic responses when this is on (usescripts override generic responses as well)`  
-`SET_NO_COMBAT_TALK	”true/false”	NPCs will not do their combat talking noises when this is on`  
-`SET_NO_ALERT_TALK	”true/false”	NPCs will not do their alert detection noises when this is on, but will still respond to alerts`  
-`SET_SHOT_SPACING		int		milliseconds between shots for an NPC - reset to defaults when changes weapon`  
-`SET_FOLLOWDIST		float		How far away to stay from leader in BS_FOLLOW_LEADER bState`  
-`SET_NO_GROUPS		”true/false”	This NPC cannot alert groups or be part of a group`  
-`SET_FIRE_WEAPON		”true/false”	Makes NPC will hold down the fire button, until this is set to false`  
-`SET_NO_MINDTRICK		”true/false”	Makes NPC immune to jedi mind-trick`  
-`SET_USE_CP_NEAREST	”true/false”	NPCs will use their closest combat points, not try and find ones next to the player, or flank player (good for NPCs who have no route to player – for example, when they’re on the other side of a ravine or something).`  
-`SET_NO_ACROBATICS	”true/false”	Jedi won't jump, roll or cartwheel`  
-`SET_CROUCHED		”true/false”	Makes entity crouch.`  
-`SET_LEAN			”left/right/none”	NOT IMPLEMENTED`  
-`SET_RUNNING			”true/false”	Makes entity move at runSpeed.`  
-`SET_WALKING		”true/false”	Makes entity move at walkSpeed.`  
-`SET_CHASE_ENEMIES	”true/false”	NPC will chase after enemies`  
-`SET_LOOK_FOR_ENEMIES	”true/false”	NPC will be on the lookout for enemies`  
-`SET_FACE_MOVE_DIR	”true/false”	NOT IMPLEMENTED`  
-`SET_DONT_FLEE		”true/false”	NPC will not run from danger`  
-`SET_FORCED_MARCH	”true/false”	NPC will not move unless you aim at him`  
-`SET_LOOK_TARGET		”targetname”	The NPC will turn it’s head (within its range) to look at whatever NPC/entity you specify. Note that this is automatically set when the NPC has an enemy.`  
+```
+SET_BEHAVIORSTATE	bState Table	Sets the active behavior state of the entity.  See Behavior State Table for a list of possible bStates.
+SET_DEFAULTBSTATE	bState Table 	Sets behavior state to run if behavior state is default/cleared somehow.
+SET_TEMPBEHAVIOR		bState Table	Sets behavior state to use temporarily, once cleared, the entity will use it’s normal behavior state.
+SET_AGGRESSION		int		How likely NPC is to fire.  Value 1(min) – 5(max), same as the NPC stat in NPCs.cfg.
+SET_AIM			int 		How accurate NPC’s aim is.  Value 1(min) – 5 (max), same as the NPC stat in NPCs.cfg.
+SET_VIGILANCE		float		Set vigilance for entity, how often entity checks for enemy – 0 = never, 1 = every frame.
+SET_IGNOREPAIN		”true/false” 	Entity does not react to pain at all.
+SET_IGNOREENEMIES	“true/false”	Pay no attention to enemies
+SET_IGNOREALERTS,//## %t="BOOL_TYPES" # Do not get enemy set by allies in area(ambush)
+SET_DONTSHOOT		”true/false”	No one will shoot at current entity
+SET_DONTFIRE		”true/false”	Current entity won’t fire weapon
+SET_NOTARGET		”true/false”	No one will target current entity as an enemy.
+SET_SHIELDS			“true/false”	NOT IMPLEMENTED
+SET_ALT_FIRE		”true/false”	Force NPC to use altfire when shooting
+SET_NO_RESPONSE		”true/false”	NPCs will do generic responses when this is on (usescripts override generic responses as well)
+SET_NO_COMBAT_TALK	”true/false”	NPCs will not do their combat talking noises when this is on
+SET_NO_ALERT_TALK	”true/false”	NPCs will not do their alert detection noises when this is on, but will still respond to alerts
+SET_SHOT_SPACING		int		milliseconds between shots for an NPC - reset to defaults when changes weapon
+SET_FOLLOWDIST		float		How far away to stay from leader in BS_FOLLOW_LEADER bState
+SET_NO_GROUPS		”true/false”	This NPC cannot alert groups or be part of a group
+SET_FIRE_WEAPON		”true/false”	Makes NPC will hold down the fire button, until this is set to false
+SET_NO_MINDTRICK		”true/false”	Makes NPC immune to jedi mind-trick
+SET_USE_CP_NEAREST	”true/false”	NPCs will use their closest combat points, not try and find ones next to the player, or flank player (good for NPCs who have no route to player – for example, when they’re on the other side of a ravine or something).
+SET_NO_ACROBATICS	”true/false”	Jedi won't jump, roll or cartwheel
+SET_CROUCHED		”true/false”	Makes entity crouch.
+SET_LEAN			”left/right/none”	NOT IMPLEMENTED
+SET_RUNNING			”true/false”	Makes entity move at runSpeed.
+SET_WALKING		”true/false”	Makes entity move at walkSpeed.
+SET_CHASE_ENEMIES	”true/false”	NPC will chase after enemies
+SET_LOOK_FOR_ENEMIES	”true/false”	NPC will be on the lookout for enemies
+SET_FACE_MOVE_DIR	”true/false”	NOT IMPLEMENTED
+SET_DONT_FLEE		”true/false”	NPC will not run from danger
+SET_FORCED_MARCH	”true/false”	NPC will not move unless you aim at him
+SET_LOOK_TARGET		”targetname”	The NPC will turn it’s head (within its range) to look at whatever NPC/entity you specify. Note that this is automatically set when the NPC has an enemy.
+```
 
 **Stats :**
 
-`SET_SHOOTDIST		float	 	Max distance from which entity will shoot enemies.`  
-`SET_VISRANGE		float		Max distance from which entity will detect enemies.`  
-`SET_HFOV			int		Set horizontal field of view for entity.`  
-`SET_VFOV			int		Set vertical field of view for entity.`  
-`SET_EARSHOT		float 		Max distance from which entity will hear  sound events.` 
+```
+SET_SHOOTDIST		float	 	Max distance from which entity will shoot enemies.
+SET_VISRANGE		float		Max distance from which entity will detect enemies.
+SET_HFOV			int		Set horizontal field of view for entity.
+SET_VFOV			int		Set vertical field of view for entity.
+SET_EARSHOT		float 		Max distance from which entity will hear  sound events.
+```
 
 **Misc NPC-Specific:**
 
-`SET_ICARUS_FREEZE	targetname	Specify name of entity to freeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!`  
-`SET_ICARUS_UNFREEZE	targetname	Specify name of entity to unfreeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!`  
+```
+SET_ICARUS_FREEZE	targetname	Specify name of entity to freeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
+SET_ICARUS_UNFREEZE	targetname	Specify name of entity to unfreeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
+```
 
 ## General Set Fields:
 
 **Player-Only**
 
-`SET_TREASONED		“true/false”	Player has turned on his own- scripts will stop, ally NPCs will turn on him and level changes won’t work.`  
-`SET_PLAYER_LOCKED	“true/false”	Makes it so player cannot move or fire`  
-`SET_LOCK_PLAYER_WEAPONS “true/false”	Makes it so player cannot switch weapons`  
-`SET_VIEWENTITY		targetname	Make the player look through this ent's eyes – also shunts player movement control to this ent.`  
+```
+SET_TREASONED		“true/false”	Player has turned on his own- scripts will stop, ally NPCs will turn on him and level changes won’t work.
+SET_PLAYER_LOCKED	“true/false”	Makes it so player cannot move or fire
+SET_LOCK_PLAYER_WEAPONS “true/false”	Makes it so player cannot switch weapons
+SET_VIEWENTITY		targetname	Make the player look through this ent's eyes – also shunts player movement control to this ent.
+```
 
 **Players and NPCs**
 
-`SET_INVISIBLE		“true/false”	Makes an NPC not solid and not visible`  
-`SET_INVINCIBLE		“true/false”	Completely unkillable`  
-`SET_FORCE_INVINCIBLE	“true/false”	Force Invincibility effect, also godmode`  
-`SET_SABERACTIVE		“true/false”	Turns saber on/off`  
-`SET_NO_KNOCKBACK	“true/false”	Stops this ent from taking knockback from weapons`  
-`SET_HEALTH			int 		Sets the health of current entity`  
-`SET_FRICTION		int  		Set friction for current entity, 0(min) – 6(max)`  
-`SET_GRAVITY			float		Set gravity for current entity, 0 = none, 0.8 is normal.`  
-`SET_WEAPON			Weapon Table	Sets weapon for entity.  If ‘drop” entity throws out current weapon. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.`  
-`SET_UNDYING			”true/false”	Entity takes damage down to 1, but cannot be killed.`  
-`SET_SOLID*			”true/false”	Make current entity solid or not solid.  If you’re setting this to true on an entity, you can put this in a task and wait for it to finish (it will not turn solid until there is no other entity or architecture inside of it).`  
-`SET_WIDTH			int		width of player/NPC`  
-`SET_VAMPIRE			“true/false”	Draws only in mirrors/portals`  
-`SET_NO_IMPACT_DAMAGE	“true/false”	Stops this ent from taking impact damage`  
-`SET_MORELIGHT		“true/false”	NPC/Player will have a minimum lighting of 96`  
-`SET_DISMEMBERABLE	“true/false”	NPC/Player will not be dismemberable if you set this to false (default is true)`  
-`SET_NO_FORCE		“true/false”	NPC/Player will not be affected by force powers`  
-`SET_NO_FALLTODEATH	“true/false”	NPC/Player will not scream and tumble and fall to hit death over large drops.`  
-`SET_ITEM			item table	Give items`  
-`SET_FORCE_HEAL_LEVEL	force level	Change force heal level (NPCs don’t use this)`  
-`SET_FORCE_JUMP_LEVEL	force level	Change force jump level`  
-`SET_FORCE_SPEED_LEVEL	force level	Change force speed level`  
-`SET_FORCE_PUSH_LEVEL	force level	Change force push level`  
-`SET_FORCE_PULL_LEVEL	force level	Change force pull level`  
-`SET_FORCE_MINDTRICK_LEVEL force level	Change mind trick level (NPCs don’t use this)`  
-`SET_FORCE_GRIP_LEVEL	force level	Change force grip level`  
-`SET_FORCE_LIGHTNING_LEVEL force level	Change force lightning level`  
-`SET_SABER_THROW		force level	Change saber throw level`  
-`SET_SABER_DEFENSE	force level	Change saber defense level`  
-`SET_SABER_OFFENSE	force level	Change force offense level`  
+```
+SET_INVISIBLE		“true/false”	Makes an NPC not solid and not visible
+SET_INVINCIBLE		“true/false”	Completely unkillable
+SET_FORCE_INVINCIBLE	“true/false”	Force Invincibility effect, also godmode
+SET_SABERACTIVE		“true/false”	Turns saber on/off
+SET_NO_KNOCKBACK	“true/false”	Stops this ent from taking knockback from weapons
+SET_HEALTH			int 		Sets the health of current entity
+SET_FRICTION		int  		Set friction for current entity, 0(min) – 6(max)
+SET_GRAVITY			float		Set gravity for current entity, 0 = none, 0.8 is normal.
+SET_WEAPON			Weapon Table	Sets weapon for entity.  If ‘drop” entity throws out current weapon. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.
+SET_UNDYING			”true/false”	Entity takes damage down to 1, but cannot be killed.
+SET_SOLID*			”true/false”	Make current entity solid or not solid.  If you’re setting this to true on an entity, you can put this in a task and wait for it to finish (it will not turn solid until there is no other entity or architecture inside of it).
+SET_WIDTH			int		width of player/NPC
+SET_VAMPIRE			“true/false”	Draws only in mirrors/portals
+SET_NO_IMPACT_DAMAGE	“true/false”	Stops this ent from taking impact damage
+SET_MORELIGHT		“true/false”	NPC/Player will have a minimum lighting of 96
+SET_DISMEMBERABLE	“true/false”	NPC/Player will not be dismemberable if you set this to false (default is true)
+SET_NO_FORCE		“true/false”	NPC/Player will not be affected by force powers
+SET_NO_FALLTODEATH	“true/false”	NPC/Player will not scream and tumble and fall to hit death over large drops.
+SET_ITEM			item table	Give items
+SET_FORCE_HEAL_LEVEL	force level	Change force heal level (NPCs don’t use this)
+SET_FORCE_JUMP_LEVEL	force level	Change force jump level
+SET_FORCE_SPEED_LEVEL	force level	Change force speed level
+SET_FORCE_PUSH_LEVEL	force level	Change force push level
+SET_FORCE_PULL_LEVEL	force level	Change force pull level
+SET_FORCE_MINDTRICK_LEVEL force level	Change mind trick level (NPCs don’t use this)
+SET_FORCE_GRIP_LEVEL	force level	Change force grip level
+SET_FORCE_LIGHTNING_LEVEL force level	Change force lightning level
+SET_SABER_THROW		force level	Change saber throw level
+SET_SABER_DEFENSE	force level	Change saber defense level
+SET_SABER_OFFENSE	force level	Change force offense level
+```
 
 All Entities
 
