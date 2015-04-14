@@ -1,4 +1,4 @@
-ICARUS is the scripting language used by the Jedi Knight series games for defining character and object behaviour in the games and for creating cinematic cutscenes.
+ICARUS is the scripting language used by the Jedi Knight series games for defining character, camera, level and object behaviour in the games, and for creating cinematic cutscenes.
 
 The following is the official, comprehensive manual on the ICARUS scripting language and its general user interface front-end software, BehavEd.
 
