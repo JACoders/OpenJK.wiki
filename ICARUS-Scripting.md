@@ -1004,7 +1004,7 @@ SET_FUNC_USABLE_VISIBLE		“true/false”	provides an alternate way of changing 
 **Text Printing control:**
 
 ```
-SET_SCROLLTEXT			int		ID of text string to print
+SET_SCROLLTEXT			int			ID of text string to print
 SET_CAPTIONTEXTCOLOR	string		Color of caption text RED,WHITE,BLUE, YELLOW
 SET_CENTERTEXTCOLOR		string		Color of center-printed text RED,WHITE,BLUE, YELLOW
 SET_SCROLLTEXTCOLOR		string		Color of scrolling text RED,WHITE,BLUE, YELLOW
@@ -1014,9 +1014,9 @@ SET_SCROLLTEXTCOLOR		string		Color of scrolling text RED,WHITE,BLUE, YELLOW
 These commands are for use on misc_model_breakables only
 
 ```
-SET_STARTFRAME			int		frame to start animation sequence on
-SET_ANIMFRAME			int		frame to set animation sequence to
-SET_ENDFRAME*			int		frame to end animation sequence on
+SET_STARTFRAME			int			frame to start animation sequence on
+SET_ANIMFRAME			int			frame to set animation sequence to
+SET_ENDFRAME*			int			frame to end animation sequence on
 SET_LOOP_ANIM			“true/false”	Loop the animation sequence
 SET_DISABLE_SHADER_ANIM	“true/false”	Allows turning off an animating shader in a script
 SET_SHADER_ANIM			“true/false”	Sets a shader with an image map to be under frame control
