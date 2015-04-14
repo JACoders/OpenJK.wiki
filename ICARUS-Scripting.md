@@ -928,16 +928,16 @@ SET_LOOK_TARGET			”targetname”		The NPC will turn it’s head (within its ra
 ```
 SET_SHOOTDIST		float	 	Max distance from which entity will shoot enemies.
 SET_VISRANGE		float		Max distance from which entity will detect enemies.
-SET_HFOV			int		Set horizontal field of view for entity.
-SET_VFOV			int		Set vertical field of view for entity.
-SET_EARSHOT		float 		Max distance from which entity will hear  sound events.
+SET_HFOV			int			Set horizontal field of view for entity.
+SET_VFOV			int			Set vertical field of view for entity.
+SET_EARSHOT			float 		Max distance from which entity will hear  sound events.
 ```
 
 **Misc NPC-Specific:**
 
 ```
-SET_ICARUS_FREEZE	targetname	Specify name of entity to freeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
-SET_ICARUS_UNFREEZE	targetname	Specify name of entity to unfreeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
+SET_ICARUS_FREEZE		targetname		Specify name of entity to freeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
+SET_ICARUS_UNFREEZE		targetname		Specify name of entity to unfreeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
 ```
 
 ## General Set Fields:
