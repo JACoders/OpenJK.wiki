@@ -1056,9 +1056,9 @@ SET_MENU_SCREEN				menuscreens			NOT IMPLEMENTED
 SET_CLOSINGCREDITS								Show closing credits
 ```
 
-# TABLES
+## TABLES
 
-## ANIM TABLE
+### ANIM TABLE
 
 Used by SET_ANIM_LOWER, SET_ANIM_UPPER, SET_ANIM_BOTH.
 
@@ -1071,16 +1071,16 @@ Read the included anims.h file in the “gamesource” directory where BehavEd i
 ### Behavior State Table
 
 ```
-BS_DEFAULT	  	The default behavior for this NPC.  This is what you will use 90% of the time.  Use the “behavioral” SET commands listed in the “NPC-Only Set Fields “section to modify their behavior. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.
-BS_ADVANCE_FIGHT* Head to captureGoal and fight along the way, continues when reached captureGoal.
-BS_FOLLOW_LEADER Follow your leader and shoot any enemies you come across
-BS_JUMP*		Face navgoal and jump to it
-BS_REMOVE		Once the player is out of viewrange of the NPC, it will remove itself.
-BS_SEARCH	From your homewaypoint, repeatedly search a random branch and return.
-BS_WANDER		Wander through the waypoint network aimlessly.
-BS_NOCLIP		Moves through walls, etc.
-BS_CINEMATIC	Does nothing but face it's angles and move to a goal if it has one
-BS_SLEEP		NOT IMPLEMENTED
+BS_DEFAULT	  		The default behavior for this NPC.  This is what you will use 90% of the time.  Use the “behavioral” SET commands listed in the “NPC-Only Set Fields “section to modify their behavior. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.
+BS_ADVANCE_FIGHT*	Head to captureGoal and fight along the way, continues when reached captureGoal.
+BS_FOLLOW_LEADER	Follow your leader and shoot any enemies you come across
+BS_JUMP*			Face navgoal and jump to it
+BS_REMOVE			Once the player is out of viewrange of the NPC, it will remove itself.
+BS_SEARCH			From your homewaypoint, repeatedly search a random branch and return.
+BS_WANDER			Wander through the waypoint network aimlessly.
+BS_NOCLIP			Moves through walls, etc.
+BS_CINEMATIC		Does nothing but face it's angles and move to a goal if it has one
+BS_SLEEP			NOT IMPLEMENTED
 ```
 
 ### Weapons Table
