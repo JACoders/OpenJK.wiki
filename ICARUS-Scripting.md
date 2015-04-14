@@ -399,15 +399,15 @@ CHAN_AUTO			Auto-picks an empty channel to play sound on
 CHAN_LOCAL			menu sounds, etc
 CHAN_WEAPON			plays on weapon sound channel
 CHAN_VOICE			Voice sounds cause mouth animation and attenuate slowly
-CHAN_VOICE_ATTEN			Causes mouth animation, use normal sound falloff (attenuates faster)
+CHAN_VOICE_ATTEN		Causes mouth animation, use normal sound falloff (attenuates faster)
 CHAN_ITEM			plays on item sound channel
 CHAN_BODY			plays on body sound channel (footsteps, impact sounds, etc.)
-CHAN_AMBIENT			added for ambient sounds
-CHAN_LOCAL_SOUND 		chat messages, etc
-CHAN_ANNOUNCER			announcer voices, etc, plays globally
-CHAN_LESS_ATTEN			attenuates similar to chan_voice, but uses CHAN_AUTO’s empty channel auto-pick behavior
+CHAN_AMBIENT		added for ambient sounds
+CHAN_LOCAL_SOUND 	chat messages, etc
+CHAN_ANNOUNCER		announcer voices, etc, plays globally
+CHAN_LESS_ATTEN		attenuates similar to chan_voice, but uses CHAN_AUTO’s empty channel auto-pick behavior
 CHAN_MENU1,			menu stuff, etc
-CHAN_VOICE_GLOBAL 		Causes mouth animation and is broadcast, like announcer
+CHAN_VOICE_GLOBAL 	Causes mouth animation and is broadcast, like announcer
 ```
 
 To wait for a voice sound to finish before continuing a script:
