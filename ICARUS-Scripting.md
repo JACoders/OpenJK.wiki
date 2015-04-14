@@ -83,12 +83,14 @@ These are the commands that control the “flow” of the script.  In other word
 
 For example, you have one script that is run right away:
 
-`set ( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )`  
-`set ( “SET_LOOK_FOR_ENEMIES”, “false” )`  
-`set ( “SET_WALKING”, “true” )`  
-`set ( “SET_NAVGOAL”, “walk1” )`  
-`wait ( 3000 )`  
-`print ( “Hello!” )`  
+```
+set ( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )
+set ( “SET_LOOK_FOR_ENEMIES”, “false” )
+set ( “SET_WALKING”, “true” )
+set ( “SET_NAVGOAL”, “walk1” )
+wait ( 3000 )
+print ( “Hello!” )
+```
 
 But then, after the first two commands have been run, another script is run on the entity that does this:
 
