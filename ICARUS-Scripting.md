@@ -1087,7 +1087,7 @@ BS_SLEEP			NOT IMPLEMENTED
 
 ```
 Drop				drop current weapon
-WP_NONE			no weapon
+WP_NONE				no weapon
 WP_SABER
 WP_BRYAR_PISTOL
 WP_BLASTER
@@ -1116,7 +1116,7 @@ WP_BLASTER_PISTOL	Blaster pistol for enemy NPCs (like Imperials)
 
 ```
 TEAM_FREE			No team
-TEAM_PLAYER		Player and his allies
+TEAM_PLAYER			Player and his allies
 TEAM_ENEMY			All enemies
 TEAM_NEUTRAL		Most droids
 ```
@@ -1125,19 +1125,19 @@ TEAM_NEUTRAL		Most droids
 
 ```
 INV_ELECTROBINOCULARS	Binoculars
-INV_BACTA_CANISTER	Bacta Canister
-INV_SEEKER			Inquisitor
+INV_BACTA_CANISTER		Bacta Canister
+INV_SEEKER				Inquisitor
 INV_LIGHTAMP_GOGGLES	Lightamp Goggles
-INV_SENTRY			Portable Assault Sentry
+INV_SENTRY				Portable Assault Sentry
 ```
 
 ### Music States Table
 
 ```
-DM_AUTO			let the game determine the dynamic music as normal
+DM_AUTO				let the game determine the dynamic music as normal
 DM_SILENCE			stop the music
 DM_EXPLORE			force the exploration music to play
 DM_ACTION			force the action music to play
-DM_BOSS			force the boss battle music to play (if there is any)
+DM_BOSS				force the boss battle music to play (if there is any)
 DM_DEATH			force the "player dead" music to play
 ```
