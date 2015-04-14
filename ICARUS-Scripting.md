@@ -4,8 +4,6 @@ The following is the official, comprehensive manual on the ICARUS scripting lang
 
 BehavEd is available to download as part of the [Jedi Academy SDK](http://jkhub.org/files/file/389-jedi-academy-public-sdk/), released by Raven Software.
 
-***
-
 # ICARUS Manual
 
 ## Using BehavEd
@@ -793,85 +791,97 @@ Note that these scripts execute every time the event happens, if you want it to 
 EXAMPLE:
 If you want someone to start unaware and then go into a ”hunt and kill” behavior state the first time they’re shot, do this:
 
-`Set ( “SET_BEHAVIORSTATE”, “BS_DEFAULT” );`  
-`Set ( “SET_IGNOREALERTS”, “true” );`  
-`Set ( “SET_LOOK_FOR_ENEMIES”, “false” );`  
-`Set ( “SET_PAINSCRIPT”, “test\getmad” );`  
+```
+Set ( “SET_BEHAVIORSTATE”, “BS_DEFAULT” );
+Set ( “SET_IGNOREALERTS”, “true” );
+Set ( “SET_LOOK_FOR_ENEMIES”, “false” );
+Set ( “SET_PAINSCRIPT”, “test\getmad” );
+```
 
 And, the “test/getmad” script would look like this:
 
-`Set ( “SET_IGNOREALERTS”, “false” );`  
-`Set ( “SET_LOOK_FOR_ENEMIES”, “true” );`  
-`Set ( “SET_PAINSCRIPT”, “NULL” );`  
+```
+Set ( “SET_IGNOREALERTS”, “false” );
+Set ( “SET_LOOK_FOR_ENEMIES”, “true” );
+Set ( “SET_PAINSCRIPT”, “NULL” );
+```
 
 **Behavior Set - Related Script Set Fields:**
 
-`SET_DELAYSCRIPTTIME	int	How long in seconds to wait before executing the “delayedscript”.`  
+```
+SET_DELAYSCRIPTTIME	int	How long in seconds to wait before executing the “delayedscript”.
+```
 
 ## NPC-Only Set Fields:
 
 **Speeds, Origins & Angles :**
 
-`SET_ORIGIN		”x y z”		Sets origin of current entity – in Q3Radiant map coords.`  
-`SET_COPYORIGIN	targetname	Copies an origin from entity with given targetname to current entity.`  
-`SET_TELEPORT_DEST* “x y z”	Set origin here as soon as the area is clear`  
-`SET_ANGLES		”pitch yaw roll”	Sets angles of current entity`  
-`SET_DPITCH*		int		Pitch entity will try to turn to.  Positive looks down, negative looks up, straight ahead is 0.`  
-`SET_DYAW*		int		Yaw entity will try to turn to.  Values 0 – 360, same orientation as Radiant.`  
-`SET_LOCKYAW	“off/auto/float”	Locks the legs yaw angle of the entity.  The head and torso will turn freely but only so far as their tolerance off the leg’s angles will let them. That way it will move one direction and look another.  “Off” turns off lock angle.  “Auto” locks it the current yaw angle, a float value forces it to a specific yaw.`  
-`SET_XVELOCITY	float		Adds amount to current X velocity of current entity – X velocity is the entity’s direction and speed along the X axis in Q3Radiant map coordinates, negative is “west”, positive is “east”.  The value is generally how many map units per second they will travel.`  
-`SET_YVELOCITY	float		Adds amount to current Y velocity of current entity – Y velocity is the entity’s direction and speed along the Y axis in Q3Radiant map coordinates, negative is “south”, positive is “north”. The value is generally how many map units per second they will travel.`  
-`SET_ZVELOCITY	float		Adds amount to current Z velocity of current entity – Z velocity is the entity’s direction and speed along the Z axis in Q3Radiant map coordinates, negative is “up”, positive is “down”. The value is generally how many map units per second they will travel.`  
-`SET_Z_OFFSET	float		Vertical offset from original origin... offset/ent's speed * 1000ms is duration.`  
-`SET_RUNSPEED	int		Speed entity moves when running`  
-`SET_WALKSPEED	int 		Speed entity moves when walking`  
-`SET_YAWSPEED	int		How quickly an entity can turn (degrees per second)`  
-`SET_FORWARDMOVE	int		Speed to move current entity forward (use negative value to move backward). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.`  
-`SET_RIGHTMOVE	int		Speed to move current entity to the right (use negative value to move left). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.`  
-`SET_NOAVOID		”true/false”	Current entity will not do checks to avoid world geometry and other entities.`  
+```
+SET_ORIGIN		”x y z”		Sets origin of current entity – in Q3Radiant map coords.
+SET_COPYORIGIN	targetname	Copies an origin from entity with given targetname to current entity.
+SET_TELEPORT_DEST* “x y z”	Set origin here as soon as the area is clear
+SET_ANGLES		”pitch yaw roll”	Sets angles of current entity
+SET_DPITCH*		int		Pitch entity will try to turn to.  Positive looks down, negative looks up, straight ahead is 0.
+SET_DYAW*		int		Yaw entity will try to turn to.  Values 0 – 360, same orientation as Radiant.
+SET_LOCKYAW	“off/auto/float”	Locks the legs yaw angle of the entity.  The head and torso will turn freely but only so far as their tolerance off the leg’s angles will let them. That way it will move one direction and look another.  “Off” turns off lock angle.  “Auto” locks it the current yaw angle, a float value forces it to a specific yaw.
+SET_XVELOCITY	float		Adds amount to current X velocity of current entity – X velocity is the entity’s direction and speed along the X axis in Q3Radiant map coordinates, negative is “west”, positive is “east”.  The value is generally how many map units per second they will travel.
+SET_YVELOCITY	float		Adds amount to current Y velocity of current entity – Y velocity is the entity’s direction and speed along the Y axis in Q3Radiant map coordinates, negative is “south”, positive is “north”. The value is generally how many map units per second they will travel.
+SET_ZVELOCITY	float		Adds amount to current Z velocity of current entity – Z velocity is the entity’s direction and speed along the Z axis in Q3Radiant map coordinates, negative is “up”, positive is “down”. The value is generally how many map units per second they will travel.
+SET_Z_OFFSET	float		Vertical offset from original origin... offset/ent's speed * 1000ms is duration.
+SET_RUNSPEED	int		Speed entity moves when running
+SET_WALKSPEED	int 		Speed entity moves when walking
+SET_YAWSPEED	int		How quickly an entity can turn (degrees per second)
+SET_FORWARDMOVE	int		Speed to move current entity forward (use negative value to move backward). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.
+SET_RIGHTMOVE	int		Speed to move current entity to the right (use negative value to move left). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.
+SET_NOAVOID		”true/false”	Current entity will not do checks to avoid world geometry and other entities.
+```
 
 **Targets & Goals :**
 
 Note that most goals should usually be waypoint_navgoals, but you can specify any entity as a goal.
 
-`SET_CAPTUREGOAL		targetname	Entity for entity to head to when in bState BS_ADVANCEFIGHT.`  
-`SET_ENEMY			targetname	Set enemy of entity to entity with matching targetname.`  
-`SET_LOCKEDENEMY		”true/false”	Current entity won’t give up attacking current enemy until dead.`  
-`SET_PAINTARGET		targetname	When hit, entity will use the entity with the specified targetname.`  
-`SET_TARGET			targetname	Set/change your target`  
-`SET_TARGET2			targetname	Set/change your target2 `  
-`SET_TARGETNAME		targetname	Change targetname of current entity.`  
-`SET_VIEWTARGET*		targetname	Set desiredYaw and desiredPitch for current entity based on position of the entity with the given targetname.`  
-`SET_NAVGOAL*		targetname 	Sets entity’s navGoal to the entity with the matching targetname – will not continue until entity has reached that navGoal.`  
-`SET_AFFIRMNEGTARG	”self/name”	Set up entity who is to be the receiver for positive/negative responses from player, “self” is the current entity, other wise give the targetname of the entity you want to be affected.`  
-`SET_ENEMYTEAM 		Team Table	What team this ent should look for as enemies.`  
-`SET_PLAYERTEAM 		Team Table	What team this ent should treat as allies.`  
-`SET_REMOVE_TARGET	targetname	Target that is fired when someone completes the BS_REMOVE behaviorState`  
-`SET_LOCATION*		trigger msg	What trigger_location you're in - Can only be gotten, not set!`  
+```
+SET_CAPTUREGOAL		targetname	Entity for entity to head to when in bState BS_ADVANCEFIGHT.
+SET_ENEMY			targetname	Set enemy of entity to entity with matching targetname.
+SET_LOCKEDENEMY		”true/false”	Current entity won’t give up attacking current enemy until dead.
+SET_PAINTARGET		targetname	When hit, entity will use the entity with the specified targetname.
+SET_TARGET			targetname	Set/change your target
+SET_TARGET2			targetname	Set/change your target2
+SET_TARGETNAME		targetname	Change targetname of current entity.
+SET_VIEWTARGET*		targetname	Set desiredYaw and desiredPitch for current entity based on position of the entity with the given targetname.
+SET_NAVGOAL*		targetname 	Sets entity’s navGoal to the entity with the matching targetname – will not continue until entity has reached that navGoal.
+SET_AFFIRMNEGTARG	”self/name”	Set up entity who is to be the receiver for positive/negative responses from player, “self” is the current entity, other wise give the targetname of the entity you want to be affected.
+SET_ENEMYTEAM 		Team Table	What team this ent should look for as enemies.
+SET_PLAYERTEAM 		Team Table	What team this ent should treat as allies.
+SET_REMOVE_TARGET	targetname	Target that is fired when someone completes the BS_REMOVE behaviorState
+SET_LOCATION*		trigger msg	What trigger_location you're in - Can only be gotten, not set!
+```
 
 **Animation Data :**
 
-`SET_ANIM_UPPER*		Anim Table	Animation for upper half of current entity model.` 
-`SET_ANIM_LOWER* 		Anim Table	Animation for the lower half of the entity model.` 
-`SET_ANIM_BOTH* 		Anim Table	Animation for entity’s upper and lower models.` 
-`SET_ANIM_HOLDTIME_LOWER*	int	Amount of time (milliseconds) the lower animation should be played.  –1 = forever.`  
-`SET_ANIM_HOLDTIME_UPPER*	int	amount of time (milliseconds) the upper animation should be played.  –1 = forever.`  
-`SET_ANIM_HOLDTIME_BOTH*	int	amount of time (milliseconds) the upper and lower animations should be played. –1 = forever.`  
-`SET_FACEAUX		float		Set face to Aux expression for number of seconds`  
-`SET_FACEBLINK		float		Set face to Blink expression for number of seconds`  
-`SET_FACEBLINKFROWN	float		Set face to Blinkfrown expression for number of seconds`  
-`SET_FACEFROWN		float		Set face to Frown expression for number of seconds`  
-`SET_FACESMILE		float		Set face to Smile expression for number of seconds`  
-`SET_FACEHAPPY		float		Set face to Happy expression for number of seconds`  
-`SET_FACEGLAD		float		Set face to Glad expression for number of seconds`  
-`SET_FACESHOCKED		float		Set face to Shocked/Surprised expression for number of seconds`  
-`SET_FACENORMAL	float		Set face to Normal expression for number of seconds.`  
-`SET_FACEEYESCLOSED	float		Set face to Eyes closed`  
-`SET_FACEEYESOPENED	float		Set face to Eyes open SET_ADDRHANDBOLT_MODEL	string	.glm model to place on NPC r_hand tag/bolt`  
-`SET_REMOVERHANDBOLT_MODEL	string	.glm to remove from NPC right hand bolt`  
-`SET_ADDLHANDBOLT_MODEL 	string	.glm model  to place on NPC l_hand tag/bolt`  
-`SET_REMOVELHANDBOLT_MODEL 	string	.glm to remove from NPC left hand bolt`  
-`SET_SCALE			float		Scale the entity model`  
+```
+SET_ANIM_UPPER*		Anim Table	Animation for upper half of current entity model.
+SET_ANIM_LOWER* 		Anim Table	Animation for the lower half of the entity model.
+SET_ANIM_BOTH* 		Anim Table	Animation for entity’s upper and lower models.
+SET_ANIM_HOLDTIME_LOWER*	int	Amount of time (milliseconds) the lower animation should be played.  –1 = forever.
+SET_ANIM_HOLDTIME_UPPER*	int	amount of time (milliseconds) the upper animation should be played.  –1 = forever.
+SET_ANIM_HOLDTIME_BOTH*	int	amount of time (milliseconds) the upper and lower animations should be played. –1 = forever.
+SET_FACEAUX		float		Set face to Aux expression for number of seconds
+SET_FACEBLINK		float		Set face to Blink expression for number of seconds
+SET_FACEBLINKFROWN	float		Set face to Blinkfrown expression for number of seconds
+SET_FACEFROWN		float		Set face to Frown expression for number of seconds
+SET_FACESMILE		float		Set face to Smile expression for number of seconds
+SET_FACEHAPPY		float		Set face to Happy expression for number of seconds
+SET_FACEGLAD		float		Set face to Glad expression for number of seconds
+SET_FACESHOCKED		float		Set face to Shocked/Surprised expression for number of seconds
+SET_FACENORMAL	float		Set face to Normal expression for number of seconds.
+SET_FACEEYESCLOSED	float		Set face to Eyes closed
+SET_FACEEYESOPENED	float		Set face to Eyes open SET_ADDRHANDBOLT_MODEL	string	.glm model to place on NPC r_hand tag/bolt
+SET_REMOVERHANDBOLT_MODEL	string	.glm to remove from NPC right hand bolt
+SET_ADDLHANDBOLT_MODEL 	string	.glm model  to place on NPC l_hand tag/bolt
+SET_REMOVELHANDBOLT_MODEL 	string	.glm to remove from NPC left hand bolt
+SET_SCALE			float		Scale the entity model
+```
 
 **Behavioral :**
 
