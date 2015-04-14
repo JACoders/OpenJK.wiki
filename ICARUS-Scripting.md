@@ -761,14 +761,14 @@ Note that “targetname” and “NPC_targetname” are virtually synonymous
 Behavior Sets :
 
 ```
-Set Field Name			Parm Type	Description
+Set Field Name			Parm Type		Description
 SET_ANGERSCRIPT		script file path		Run the first time an NPC acquires an enemy.
-SET_ATTACKSCRIPT		script file path		Script run when this entity attacks
+SET_ATTACKSCRIPT	script file path		Script run when this entity attacks
 SET_AWAKESCRIPT		script file path		Script run when entity is startled by an event.
 SET_BLOCKEDSCRIPT	script file path		Script run when entity is blocked by another entity and unable to move.
 SET_DEATHSCRIPT		script file path		Script run when you are killed. Note that if you have SET_UNDYING set to “true”, this script will execute when you get down to 1 health.
 SET_DELAYEDSCRIPT	script file path		Script to run after a certain amount of time has passed (see “SET_DELAYSCRIPTTIME”)
-SET_FFIRESCRIPT 		script file path		Script to run when player has shot own team repeatedly
+SET_FFIRESCRIPT 	script file path		Script to run when player has shot own team repeatedly
 SET_FFDEATHSCRIPT 	script file path		Script to run when player kills a teammate
 SET_FLEESCRIPT		script file path		Script to run when entity is hit and has less than 1/3 of it’s initial health
 SET_LOSTENEMYSCRIPT	script file path		Script run when enemy cannot navigate to his target and gives up.
