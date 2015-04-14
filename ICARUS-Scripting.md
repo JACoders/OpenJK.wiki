@@ -948,42 +948,42 @@ SET_ICARUS_UNFREEZE		targetname		Specify name of entity to unfreeze - !!!NOTE!!!
 SET_TREASONED			“true/false”	Player has turned on his own- scripts will stop, ally NPCs will turn on him and level changes won’t work.
 SET_PLAYER_LOCKED		“true/false”	Makes it so player cannot move or fire
 SET_LOCK_PLAYER_WEAPONS	“true/false”	Makes it so player cannot switch weapons
-SET_VIEWENTITY			targetname	Make the player look through this ent's eyes – also shunts player movement control to this ent.
+SET_VIEWENTITY			targetname		Make the player look through this ent's eyes – also shunts player movement control to this ent.
 ```
 
 **Players and NPCs**
 
 ```
-SET_INVISIBLE			“true/false”	Makes an NPC not solid and not visible
-SET_INVINCIBLE			“true/false”	Completely unkillable
-SET_FORCE_INVINCIBLE	“true/false”	Force Invincibility effect, also godmode
-SET_SABERACTIVE			“true/false”	Turns saber on/off
-SET_NO_KNOCKBACK		“true/false”	Stops this ent from taking knockback from weapons
-SET_HEALTH				int 		Sets the health of current entity
-SET_FRICTION			int  		Set friction for current entity, 0(min) – 6(max)
-SET_GRAVITY				float		Set gravity for current entity, 0 = none, 0.8 is normal.
-SET_WEAPON				Weapon Table	Sets weapon for entity.  If ‘drop” entity throws out current weapon. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.
-SET_UNDYING				”true/false”	Entity takes damage down to 1, but cannot be killed.
-SET_SOLID*				”true/false”	Make current entity solid or not solid.  If you’re setting this to true on an entity, you can put this in a task and wait for it to finish (it will not turn solid until there is no other entity or architecture inside of it).
-SET_WIDTH				int		width of player/NPC
-SET_VAMPIRE				“true/false”	Draws only in mirrors/portals
-SET_NO_IMPACT_DAMAGE	“true/false”	Stops this ent from taking impact damage
-SET_MORELIGHT			“true/false”	NPC/Player will have a minimum lighting of 96
-SET_DISMEMBERABLE		“true/false”	NPC/Player will not be dismemberable if you set this to false (default is true)
-SET_NO_FORCE			“true/false”	NPC/Player will not be affected by force powers
-SET_NO_FALLTODEATH		“true/false”	NPC/Player will not scream and tumble and fall to hit death over large drops.
-SET_ITEM				item table	Give items
-SET_FORCE_HEAL_LEVEL	force level	Change force heal level (NPCs don’t use this)
-SET_FORCE_JUMP_LEVEL	force level	Change force jump level
-SET_FORCE_SPEED_LEVEL	force level	Change force speed level
-SET_FORCE_PUSH_LEVEL	force level	Change force push level
-SET_FORCE_PULL_LEVEL	force level	Change force pull level
-SET_FORCE_MINDTRICK_LEVEL force level	Change mind trick level (NPCs don’t use this)
-SET_FORCE_GRIP_LEVEL	force level	Change force grip level
-SET_FORCE_LIGHTNING_LEVEL force level	Change force lightning level
-SET_SABER_THROW			force level	Change saber throw level
-SET_SABER_DEFENSE		force level	Change saber defense level
-SET_SABER_OFFENSE		force level	Change force offense level
+SET_INVISIBLE				“true/false”	Makes an NPC not solid and not visible
+SET_INVINCIBLE				“true/false”	Completely unkillable
+SET_FORCE_INVINCIBLE		“true/false”	Force Invincibility effect, also godmode
+SET_SABERACTIVE				“true/false”	Turns saber on/off
+SET_NO_KNOCKBACK			“true/false”	Stops this ent from taking knockback from weapons
+SET_HEALTH					int 		Sets the health of current entity
+SET_FRICTION				int  		Set friction for current entity, 0(min) – 6(max)
+SET_GRAVITY					float		Set gravity for current entity, 0 = none, 0.8 is normal.
+SET_WEAPON					Weapon Table	Sets weapon for entity.  If ‘drop” entity throws out current weapon. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.
+SET_UNDYING					”true/false”	Entity takes damage down to 1, but cannot be killed.
+SET_SOLID*					”true/false”	Make current entity solid or not solid.  If you’re setting this to true on an entity, you can put this in a task and wait for it to finish (it will not turn solid until there is no other entity or architecture inside of it).
+SET_WIDTH					int		width of player/NPC
+SET_VAMPIRE					“true/false”	Draws only in mirrors/portals
+SET_NO_IMPACT_DAMAGE		“true/false”	Stops this ent from taking impact damage
+SET_MORELIGHT				“true/false”	NPC/Player will have a minimum lighting of 96
+SET_DISMEMBERABLE			“true/false”	NPC/Player will not be dismemberable if you set this to false (default is true)
+SET_NO_FORCE				“true/false”	NPC/Player will not be affected by force powers
+SET_NO_FALLTODEATH			“true/false”	NPC/Player will not scream and tumble and fall to hit death over large drops.
+SET_ITEM					item table	Give items
+SET_FORCE_HEAL_LEVEL		force level	Change force heal level (NPCs don’t use this)
+SET_FORCE_JUMP_LEVEL		force level	Change force jump level
+SET_FORCE_SPEED_LEVEL		force level	Change force speed level
+SET_FORCE_PUSH_LEVEL		force level	Change force push level
+SET_FORCE_PULL_LEVEL		force level	Change force pull level
+SET_FORCE_MINDTRICK_LEVEL	force level	Change mind trick level (NPCs don’t use this)
+SET_FORCE_GRIP_LEVEL		force level	Change force grip level
+SET_FORCE_LIGHTNING_LEVEL	force level	Change force lightning level
+SET_SABER_THROW				force level	Change saber throw level
+SET_SABER_DEFENSE			force level	Change saber defense level
+SET_SABER_OFFENSE			force level	Change force offense level
 ```
 
 All Entities
