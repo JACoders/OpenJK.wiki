@@ -81,59 +81,60 @@ These are the commands that control the “flow” of the script.  In other word
 
 For example, you have one script that is run right away:
 
-set ( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )
-set ( “SET_LOOK_FOR_ENEMIES”, “false” )
-set ( “SET_WALKING”, “true” )
-set ( “SET_NAVGOAL”, “walk1” )
-wait ( 3000 )
-print ( “Hello!” )
+`set ( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )  `
+`set ( “SET_LOOK_FOR_ENEMIES”, “false” )  `
+`set ( “SET_WALKING”, “true” )  `
+`set ( “SET_NAVGOAL”, “walk1” )  `
+`wait ( 3000 )  `
+`print ( “Hello!” )  `
 
 But then, after the first two commands have been run, another script is run on the entity that does this:
 
-flush()
-set ( “SET_LOOK_FOR_ENEMIES”, “true” )
-set ( “SET_WALKING”, “false” )
-print( “I kill you!” )
+`flush()  `
+`set ( “SET_LOOK_FOR_ENEMIES”, “true” )  `
+`set ( “SET_WALKING”, “false” )  `
+`print( “I kill you!” )  `
 
 The “flush” command will clear out any commands that haven’t run yet in the first script.  Assuming this second script ran before the wait and print commands of the first script were executed, the NPC would now ignore those altogether, go into a Hunt and Kill Behavior State and print “I kill you!”.  It would never wait the 3 seconds and print “Hello” – those commands have been “flushed”.
 
 Flushes are useful for clearing previous scripts that are running in loops.  A flush will delete that loop.
 
-**loop** – is a simple command that allows you to execute a sequence of commands repeatedly.  So instead of:
-wait ( 3000 )
-print ( “Hello World!” )
-wait ( 3000 )
-print ( “Hello World!” )
-wait ( 3000 )
-print ( “Hello World!” )
-wait ( 3000 )
-print ( “Hello World!” )
+**loop** – is a simple command that allows you to execute a sequence of commands repeatedly.  So instead of:  
+
+`wait ( 3000 )  `
+`print ( “Hello World!” )  `
+`wait ( 3000 )  `
+`print ( “Hello World!” )  `
+`wait ( 3000 )  `
+`print ( “Hello World!” )  `
+`wait ( 3000 )  `
+`print ( “Hello World!” )  `
 
 You could simply use:
 
-Loop ( 4 )
-{
-wait ( 3000 )
-print ( “Hello World!” )
-}
+`Loop ( 4 )  `
+`{  `
+`wait ( 3000 )  `
+`print ( “Hello World!” )  `
+`}  `
 
 If you wish a loop to continue forever, put a “-1” in the loop number.
 
-Loop ( -1 )
-{
-wait ( 3000 )
-print ( “Hello World!” )
-}
+`Loop ( -1 )  `
+`{  `
+`wait ( 3000 )  `
+`print ( “Hello World!” )  `
+`}  `
 
 This will make these two commands repeat forever or until these commands are flushed.
 
-Wait – Is a simple command used to make a script wait a certain number of milliseconds before continuing.  1000 milliseconds equals one second.
+**Wait** – Is a simple command used to make a script wait a certain number of milliseconds before continuing.  1000 milliseconds equals one second.
 
 For example:
 
-print( “Hello…” )
-wait( 1000 )
-print( “World!”)
+`print( “Hello…” )  `
+`wait( 1000 )  `
+`print( “World!”)  `
 
 Will make the script print “Hello…”, wait a second, then print “World!”.
 
@@ -141,44 +142,44 @@ Will make the script print “Hello…”, wait a second, then print “World!�
 
 The simple format is:
 
-if ( value1 = value2 )
-{
-print( “Hello World!” )
-}
+`if ( value1 = value2 )  `
+`{  `
+`print( “Hello World!” )  `
+`}  `
 
 The only values you can check are variables and values you obtain using the “get” command.
 
 For example:
 
-if ( get(FLOAT, “health”) > 0 )
-{
-print( “Hello World!” )
-}
+`if ( get(FLOAT, “health”) > 0 )  `
+`{  `
+`print( “Hello World!” )  `
+`}  `
 
 More on the variables and the “get” command later…
 
 You may also put an “else” block of commands after the if command:
 
-if ( get(FLOAT, “health”) > 0 )
-{
-print( “Hello World!” )
-}
-else
-{
-print( “Hey, I’m dead!” )
-}
+`if ( get(FLOAT, “health”) > 0 )  `
+`{  `
+`print( “Hello World!” )  `
+`}  `
+`else  `
+`{  `
+`print( “Hey, I’m dead!” )  `
+`}  `
 
 NOTE: The “else” command is not yet available in the BehavEd editor...
 
 **affect** – This command is used to send a block of commands to an entity other than the one running the current script.  For example:
 
-Print( “Hello, Fred!”)
+`Print( “Hello, Fred!”)  `
 
-Affect ( “Fred”, FLUSH )
-{
-	wait( 1000 )
-	print( “Leave me alone!” )
-}
+`Affect ( “Fred”, FLUSH )  `
+`{  `
+	`wait( 1000 )  `
+	`print( “Leave me alone!” )  `
+`}  `
 
 In the above example, the entity running the script will print “Hello, Fred!”, then tells fred to wait a second and respond with “Leave me alone!”
 
@@ -194,36 +195,36 @@ It’s important to remember that an affect simply dumps commands onto another e
 
 For example:
 
-Print( “Hello, Fred!”)
+`Print( “Hello, Fred!”)  `
 
-Affect ( “Fred”, FLUSH )
-{
-	wait( 1000 )
-	print( “Leave me alone!” )
-}
+`Affect ( “Fred”, FLUSH )  `
+`{  `
+	`wait( 1000 )  `
+	`print( “Leave me alone!” )  `
+`}  `
 
-print( “Damn you to Hell, Fred!” )
+`print( “Damn you to Hell, Fred!” )  `
 
 This will not wait until Fred is done talking before printing “Damn you to Hell, Fred!”.  What will happen is something like this:
 
-“Hello, Fred!”
-“Damn you to Hell, Fred!”
+“Hello, Fred!”  
+“Damn you to Hell, Fred!”  
 
-Then, a second later, Fred will say:
- “Leave me alone!”
+Then, a second later, Fred will say:  
+“Leave me alone!”  
 
 This is because “affects” complete instantly for the script the affect is in.  If you wanted the reply to Fred to wait a second after Fred spoke, this is what you would do.
 
-Print( “Hello, Fred!”)
+`Print( “Hello, Fred!”)  `
 
-Affect ( “Fred”, FLUSH )
-{
-	wait( 1000 )
-	print( “Leave me alone!” )
-}
+`Affect ( “Fred”, FLUSH )  `
+`{  `
+	`wait( 1000 )  `
+	`print( “Leave me alone!” )  `
+`}  `
 
-wait( 2000 )
-print( “Damn you to Hell, Fred!” )
+`wait( 2000 )  `
+`print( “Damn you to Hell, Fred!” )  `
 
 The reason you wait two seconds is because you and Fred are now running your scripts simultaneously.  You have to wait for the one second before Fred speaks and wait another second before you speak.
 
@@ -233,23 +234,23 @@ This is a very important rule and is easy to forget.  Always remember: affects a
 
 Say you have a script like so:
 
-print( “Hello World!” )
-run( “test/response” )
-wait( 1000 )
-print( “Oh well, I give up.” )
+`print( “Hello World!” )  `
+`run( “test/response” )  `
+`wait( 1000 )  `
+`print( “Oh well, I give up.” )  `
 
 and a script named “test/response” like so:
 
-wait( 1000 )
-print( “I said Helloooo World!” )
+`wait( 1000 )  `
+`print( “I said Helloooo World!” )  `
 
 What would happen when you ran the first script is this:
 
-“Hello World!”
-(wait a second) 
-“I said Helloooo World!” 
-(wait a second) 
-“Oh well, I give up.”
+“Hello World!”  
+(wait a second)   
+“I said Helloooo World!”   
+(wait a second)   
+“Oh well, I give up.”  
 
 So, basically, all a “run” command does is insert a bunch of commands from another script into your script where your “run” command is.  This becomes useful when you have a block of commands you want to execute from several different scripts.  If you take these commands and isolate them in one script, you can “run” them from any script you wish.  This should save you some time in not having to enter that command block over and over.  This also makes fixing errors and making changes in that block of commands much easier since you only have to make a correction/change in one script, not several.
 
@@ -265,28 +266,28 @@ Tasks are a way of making your script wait for certain commands to finish before
 
 The general format for creating a task is as such:
 
-task ( “TASKNAME” )
-{
-	commands…
-}
+`task ( “TASKNAME” )  `
+`{  `
+	`commands…  `
+`}  `
 
 The TASKNAME is anything you want, though you should not use the same TASKNAME for two different tasks.
 
 To execute the commands in the task, use the command:
 
-do ( “TASKNAME” )
+`do ( “TASKNAME” )`
 
 This will start the commands in the task block you have identified by name.
 
 When you want to pause script execution until the task is completed, use this command:
 
-wait ( “TASKNAME” )
+`wait ( “TASKNAME” )`
 
 The script will not continue until all the commands in the task are completed.  NOTE:  If you use the “wait” without using the “do” command first, your script will NEVER CONTINUE!  In other words, don’t do that.
 
 Often, you may find that you want to “do” a task then “wait” for it immediately.  In this case, in order to save some time, you can use this command:
 
-dowait ( “TASKNAME” )
+`dowait ( “TASKNAME” )`
 
 This will start the task block’s commands and then instantly pause script execution until that task is complete.
 
@@ -296,54 +297,55 @@ One of the most important things about tasks to remember is this:  _A task is un
 
 For example:
 
-task ( “Go to the door” )
-{
-	commands…
-}
+`task ( “Go to the door” )  `
+`{  `
+	`commands…  `
+`}  `
 
-affect ( “Fred”, FLUSH )
-{
-	dowait ( “Go to the door”);
-}
+`affect ( “Fred”, FLUSH )  `
+`{  `
+	`dowait ( “Go to the door”);  `
+`}  `
 
 Is incorrect.  “Fred” has no idea whatsoever what the task “Go to the door” is, because that task was defined on the entity that affected “Fred”, not on “Fred” himself!
 
 The correct way:
 
-affect ( “Fred”, FLUSH )
-{
-task ( “Go to the door” )
-{
-	commands…
-}
-	dowait ( “Go to the door”);
-}
+`affect ( “Fred”, FLUSH )  `
+`{  `
+`task ( “Go to the door” )  `
+`{  `
+	`commands…  `
+`}  `
+	`dowait ( “Go to the door”);  `
+`}  `
 
 This is a common error at first, but you will get used to it.
-	The final thing you should remember about tasks is you should define them only once.  You may execute the task as many times as you want, but define it only once.
+
+The final thing you should remember about tasks is you should define them only once. You may execute the task as many times as you want, but define it only once.
 
 For example:
 
-loop ( 50 )
-{
-task ( “Go to the door” )
-{
-	commands…
-}
-	dowait ( “Go to the door”);
-}
+`loop ( 50 )  `
+`{  `
+`task ( “Go to the door” )   `
+`{  `
+	`commands…  `
+`}  `
+	`dowait ( “Go to the door”);  `
+`}  `
 
 Is incorrect.  This is going to define the “Go to the door” task 50 times!  What you want to do is:
 
-task ( “Go to the door” )
-{
-	commands…
-}
+`task ( “Go to the door” )  `
+`{  `
+	`commands…  `
+`}  `
 
-loop ( 50 )
-{
-	dowait ( “Go to the door”);
-}
+`loop ( 50 )  `
+`{  `
+	`dowait ( “Go to the door”);  `
+`}  `
 
 This way, you define the task only once, but execute it 50 times, as you intended.
 
