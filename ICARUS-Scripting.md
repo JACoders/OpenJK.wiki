@@ -819,7 +819,7 @@ SET_DELAYSCRIPTTIME		int		How long in seconds to wait before executing the “de
 ```
 SET_ORIGIN			”x y z”				Sets origin of current entity – in Q3Radiant map coords.
 SET_COPYORIGIN		targetname			Copies an origin from entity with given targetname to current entity.
-SET_TELEPORT_DEST* “x y z”				Set origin here as soon as the area is clear
+SET_TELEPORT_DEST*	“x y z”				Set origin here as soon as the area is clear
 SET_ANGLES			”pitch yaw roll”	Sets angles of current entity
 SET_DPITCH*			int					Pitch entity will try to turn to.  Positive looks down, negative looks up, straight ahead is 0.
 SET_DYAW*			int					Yaw entity will try to turn to.  Values 0 – 360, same orientation as Radiant.
