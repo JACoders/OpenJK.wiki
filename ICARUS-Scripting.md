@@ -759,7 +759,7 @@ Note that “targetname” and “NPC_targetname” are virtually synonymous
 Behavior Sets :
 
 ```
-Set Field Name			Parm Type		Description
+Set Field Name		Parm Type			Description
 
 SET_ANGERSCRIPT		script file path	Run the first time an NPC acquires an enemy.
 SET_ATTACKSCRIPT	script file path	Script run when this entity attacks
@@ -817,23 +817,23 @@ SET_DELAYSCRIPTTIME		int		How long in seconds to wait before executing the “de
 **Speeds, Origins & Angles :**
 
 ```
-SET_ORIGIN			”x y z”		Sets origin of current entity – in Q3Radiant map coords.
-SET_COPYORIGIN		targetname	Copies an origin from entity with given targetname to current entity.
-SET_TELEPORT_DEST* “x y z”	Set origin here as soon as the area is clear
+SET_ORIGIN			”x y z”			Sets origin of current entity – in Q3Radiant map coords.
+SET_COPYORIGIN		targetname		Copies an origin from entity with given targetname to current entity.
+SET_TELEPORT_DEST* “x y z”			Set origin here as soon as the area is clear
 SET_ANGLES			”pitch yaw roll”	Sets angles of current entity
-SET_DPITCH*			int		Pitch entity will try to turn to.  Positive looks down, negative looks up, straight ahead is 0.
-SET_DYAW*			int		Yaw entity will try to turn to.  Values 0 – 360, same orientation as Radiant.
+SET_DPITCH*			int			Pitch entity will try to turn to.  Positive looks down, negative looks up, straight ahead is 0.
+SET_DYAW*			int			Yaw entity will try to turn to.  Values 0 – 360, same orientation as Radiant.
 SET_LOCKYAW			“off/auto/float”	Locks the legs yaw angle of the entity.  The head and torso will turn freely but only so far as their tolerance off the leg’s angles will let them. That way it will move one direction and look another.  “Off” turns off lock angle.  “Auto” locks it the current yaw angle, a float value forces it to a specific yaw.
-SET_XVELOCITY		float		Adds amount to current X velocity of current entity – X velocity is the entity’s direction and speed along the X axis in Q3Radiant map coordinates, negative is “west”, positive is “east”.  The value is generally how many map units per second they will travel.
-SET_YVELOCITY		float		Adds amount to current Y velocity of current entity – Y velocity is the entity’s direction and speed along the Y axis in Q3Radiant map coordinates, negative is “south”, positive is “north”. The value is generally how many map units per second they will travel.
-SET_ZVELOCITY		float		Adds amount to current Z velocity of current entity – Z velocity is the entity’s direction and speed along the Z axis in Q3Radiant map coordinates, negative is “up”, positive is “down”. The value is generally how many map units per second they will travel.
-SET_Z_OFFSET		float		Vertical offset from original origin... offset/ent's speed * 1000ms is duration.
-SET_RUNSPEED		int		Speed entity moves when running
-SET_WALKSPEED		int 		Speed entity moves when walking
-SET_YAWSPEED		int		How quickly an entity can turn (degrees per second)
-SET_FORWARDMOVE		int		Speed to move current entity forward (use negative value to move backward). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.
-SET_RIGHTMOVE		int		Speed to move current entity to the right (use negative value to move left). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.
-SET_NOAVOID			”true/false”	Current entity will not do checks to avoid world geometry and other entities.
+SET_XVELOCITY		float			Adds amount to current X velocity of current entity – X velocity is the entity’s direction and speed along the X axis in Q3Radiant map coordinates, negative is “west”, positive is “east”.  The value is generally how many map units per second they will travel.
+SET_YVELOCITY		float			Adds amount to current Y velocity of current entity – Y velocity is the entity’s direction and speed along the Y axis in Q3Radiant map coordinates, negative is “south”, positive is “north”. The value is generally how many map units per second they will travel.
+SET_ZVELOCITY		float			Adds amount to current Z velocity of current entity – Z velocity is the entity’s direction and speed along the Z axis in Q3Radiant map coordinates, negative is “up”, positive is “down”. The value is generally how many map units per second they will travel.
+SET_Z_OFFSET		float			Vertical offset from original origin... offset/ent's speed * 1000ms is duration.
+SET_RUNSPEED		int				Speed entity moves when running
+SET_WALKSPEED		int 			Speed entity moves when walking
+SET_YAWSPEED		int					How quickly an entity can turn (degrees per second)
+SET_FORWARDMOVE		int					Speed to move current entity forward (use negative value to move backward). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.
+SET_RIGHTMOVE		int					Speed to move current entity to the right (use negative value to move left). This is a relative speed, not actual, valid ranges are –127 to 127.  127 = use runSpeed, 64 = use walkSpeed, 0 = don’t force any movement.
+SET_NOAVOID			”true/false”		Current entity will not do checks to avoid world geometry and other entities.
 ```
 
 **Targets & Goals :**
