@@ -1025,34 +1025,34 @@ SET_SHADER_ANIM			“true/false”	Sets a shader with an image map to be under f
 **Other (do not affect entities):**
 
 ```
-SET_TIMESCALE 				int		Slow down the rate of time for entire game – 1.0 is normal speed.
-SET_PRECACHE				filename	The .pre file that lists all sounds that will be used in your scripts about to run. This is recommended as it will make the script run smoother since the sounds will not need to be loaded when they are played.
-SET_CAMERA_GROUP			string		This is the value that the camera FOLLOW command will look at in order to determine who the camera should be pointing at. See the camera commands section for more information.
-SET_CAMERA_GROUP_TAG		string		What tag on all clients to try to track.
-SET_CAMERA_GROUP_Z_OFS		float	when following an ent with the camera, apply this z offset
-SET_INTERFACE				“true/false”	Toggle player interface on/off
-SET_CINEMATIC_SKIPSCRIPT	script file path  Script to run if someone skips the cinematic that is currently running.
-SET_VIDEO_FADE_IN			“true/false”	Makes video playback fade in when it starts
-SET_VIDEO_FADE_OUT			“true/false”	Makes video playback fade out when it ends
-SET_ADJUST_AREA_PORTALS		“true/false”	Only set this on things you move with script commands that you *want* to open/close area portals. Default is off.
-SET_SECRET_AREA_FOUND		“true/false”	Increment secret areas found counter
-SET_END_SCREENDISSOLVE		“true/false”	End of game dissolve into star background and credits
-SET_USE_SUBTITLES			“true/false”	When true NPC will always display subtitle regardless of subtitle setting
-SET_CLEAN_DAMAGING_ENTS 	“true/false”	Removes entities that could muck up cinematics (explosives, turrets, seekers)
-SET_HUD						“true/false”	Turns on/off HUD
-SET_MUSIC_STATE				music states	Set the state of the dynamic music
-SET_OBJECTIVE_SHOW			objectives	Show objective on mission screen
-SET_OBJECTIVE_HIDE			objectives 	Hide objective from mission screen
-SET_OBJECTIVE_SUCCEEDED		objectives 	Mark objective as completed
-SET_OBJECTIVE_FAILED		objectives 	Mark objective as failed
-SET_MISSIONSTATUSACTIVE		objectives 	Turns on Mission Status Screen
-SET_MISSION_STATUS_SCREEN	objectives 	Display Mission Status screen before advancing to next level
-SET_MISSIONFAILED			“missionfailed”	Mission failed screen activates
+SET_TIMESCALE 				int					Slow down the rate of time for entire game – 1.0 is normal speed.
+SET_PRECACHE				filename			The .pre file that lists all sounds that will be used in your scripts about to run. This is recommended as it will make the script run smoother since the sounds will not need to be loaded when they are played.
+SET_CAMERA_GROUP			string				This is the value that the camera FOLLOW command will look at in order to determine who the camera should be pointing at. See the camera commands section for more information.
+SET_CAMERA_GROUP_TAG		string				What tag on all clients to try to track.
+SET_CAMERA_GROUP_Z_OFS		float				when following an ent with the camera, apply this z offset
+SET_INTERFACE				“true/false”		Toggle player interface on/off
+SET_CINEMATIC_SKIPSCRIPT	script file path	Script to run if someone skips the cinematic that is currently running.
+SET_VIDEO_FADE_IN			“true/false”		Makes video playback fade in when it starts
+SET_VIDEO_FADE_OUT			“true/false”		Makes video playback fade out when it ends
+SET_ADJUST_AREA_PORTALS		“true/false”		Only set this on things you move with script commands that you *want* to open/close area portals. Default is off.
+SET_SECRET_AREA_FOUND		“true/false”		Increment secret areas found counter
+SET_END_SCREENDISSOLVE		“true/false”		End of game dissolve into star background and credits
+SET_USE_SUBTITLES			“true/false”		When true NPC will always display subtitle regardless of subtitle setting
+SET_CLEAN_DAMAGING_ENTS 	“true/false”		Removes entities that could muck up cinematics (explosives, turrets, seekers)
+SET_HUD						“true/false”		Turns on/off HUD
+SET_MUSIC_STATE				music states		Set the state of the dynamic music
+SET_OBJECTIVE_SHOW			objectives			Show objective on mission screen
+SET_OBJECTIVE_HIDE			objectives 			Hide objective from mission screen
+SET_OBJECTIVE_SUCCEEDED		objectives 			Mark objective as completed
+SET_OBJECTIVE_FAILED		objectives 			Mark objective as failed
+SET_MISSIONSTATUSACTIVE		objectives 			Turns on Mission Status Screen
+SET_MISSION_STATUS_SCREEN	objectives 			Display Mission Status screen before advancing to next level
+SET_MISSIONFAILED			“missionfailed”		Mission failed screen activates
 SET_MISSIONSTATUSTEXT		“statustext"	Text to appear in mission status screen
 SET_TACTICAL_SHOW			“tactical”	Show tactical info on mission objectives screen
 SET_TACTICAL_HIDE			“tactical”	Hide tactical info on mission objectives screen
 SET_OBJECTIVE_CLEARALL				Force all objectives to be hidden
-SET_MENU_SCREEN					menuscreens	NOT IMPLEMENTED
+SET_MENU_SCREEN				menuscreens	NOT IMPLEMENTED
 SET_CLOSINGCREDITS				Show closing credits
 ```
 
