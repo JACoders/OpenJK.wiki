@@ -860,27 +860,28 @@ SET_LOCATION*		trigger msg		What trigger_location you're in - Can only be gotten
 **Animation Data :**
 
 ```
-SET_ANIM_UPPER*			Anim Table	Animation for upper half of current entity model.
+SET_ANIM_UPPER*				Anim Table	Animation for upper half of current entity model.
 SET_ANIM_LOWER* 			Anim Table	Animation for the lower half of the entity model.
-SET_ANIM_BOTH* 			Anim Table	Animation for entity’s upper and lower models.
+SET_ANIM_BOTH* 				Anim Table	Animation for entity’s upper and lower models.
 SET_ANIM_HOLDTIME_LOWER*	int	Amount of time (milliseconds) the lower animation should be played.  –1 = forever.
 SET_ANIM_HOLDTIME_UPPER*	int	amount of time (milliseconds) the upper animation should be played.  –1 = forever.
 SET_ANIM_HOLDTIME_BOTH*		int	amount of time (milliseconds) the upper and lower animations should be played. –1 = forever.
-SET_FACEAUX				float		Set face to Aux expression for number of seconds
-SET_FACEBLINK			float		Set face to Blink expression for number of seconds
-SET_FACEBLINKFROWN		float		Set face to Blinkfrown expression for number of seconds
-SET_FACEFROWN			float		Set face to Frown expression for number of seconds
-SET_FACESMILE			float		Set face to Smile expression for number of seconds
-SET_FACEHAPPY			float		Set face to Happy expression for number of seconds
-SET_FACEGLAD			float		Set face to Glad expression for number of seconds
-SET_FACESHOCKED			float		Set face to Shocked/Surprised expression for number of seconds
-SET_FACENORMAL			float		Set face to Normal expression for number of seconds.
-SET_FACEEYESCLOSED		float		Set face to Eyes closed
-SET_FACEEYESOPENED		float		Set face to Eyes open SET_ADDRHANDBOLT_MODEL	string	.glm model to place on NPC r_hand tag/bolt
+SET_FACEAUX					float		Set face to Aux expression for number of seconds
+SET_FACEBLINK				float		Set face to Blink expression for number of seconds
+SET_FACEBLINKFROWN			float		Set face to Blinkfrown expression for number of seconds
+SET_FACEFROWN				float		Set face to Frown expression for number of seconds
+SET_FACESMILE				float		Set face to Smile expression for number of seconds
+SET_FACEHAPPY				float		Set face to Happy expression for number of seconds
+SET_FACEGLAD				float		Set face to Glad expression for number of seconds
+SET_FACESHOCKED				float		Set face to Shocked/Surprised expression for number of seconds
+SET_FACENORMAL				float		Set face to Normal expression for number of seconds.
+SET_FACEEYESCLOSED			float		Set face to Eyes closed
+SET_FACEEYESOPENED			float		Set face to Eyes open
+SET_ADDRHANDBOLT_MODEL		string	.glm model to place on NPC r_hand tag/bolt
 SET_REMOVERHANDBOLT_MODEL	string	.glm to remove from NPC right hand bolt
-SET_ADDLHANDBOLT_MODEL 	string	.glm model  to place on NPC l_hand tag/bolt
-SET_REMOVELHANDBOLT_MODEL 		string	.glm to remove from NPC left hand bolt
-SET_SCALE				float		Scale the entity model
+SET_ADDLHANDBOLT_MODEL 		string	.glm model  to place on NPC l_hand tag/bolt
+SET_REMOVELHANDBOLT_MODEL 	string	.glm to remove from NPC left hand bolt
+SET_SCALE					float		Scale the entity model
 ```
 
 **Behavioral :**
