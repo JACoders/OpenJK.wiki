@@ -887,40 +887,40 @@ SET_SCALE					float			Scale the entity model
 **Behavioral :**
 
 ```
-SET_BEHAVIORSTATE	bState Table	Sets the active behavior state of the entity.  See Behavior State Table for a list of possible bStates.
-SET_DEFAULTBSTATE	bState Table 	Sets behavior state to run if behavior state is default/cleared somehow.
+SET_BEHAVIORSTATE		bState Table	Sets the active behavior state of the entity.  See Behavior State Table for a list of possible bStates.
+SET_DEFAULTBSTATE		bState Table 	Sets behavior state to run if behavior state is default/cleared somehow.
 SET_TEMPBEHAVIOR		bState Table	Sets behavior state to use temporarily, once cleared, the entity will use it’s normal behavior state.
-SET_AGGRESSION		int		How likely NPC is to fire.  Value 1(min) – 5(max), same as the NPC stat in NPCs.cfg.
-SET_AIM			int 		How accurate NPC’s aim is.  Value 1(min) – 5 (max), same as the NPC stat in NPCs.cfg.
-SET_VIGILANCE		float		Set vigilance for entity, how often entity checks for enemy – 0 = never, 1 = every frame.
-SET_IGNOREPAIN		”true/false” 	Entity does not react to pain at all.
-SET_IGNOREENEMIES	“true/false”	Pay no attention to enemies
+SET_AGGRESSION			int		How likely NPC is to fire.  Value 1(min) – 5(max), same as the NPC stat in NPCs.cfg.
+SET_AIM					int 		How accurate NPC’s aim is.  Value 1(min) – 5 (max), same as the NPC stat in NPCs.cfg.
+SET_VIGILANCE			float		Set vigilance for entity, how often entity checks for enemy – 0 = never, 1 = every frame.
+SET_IGNOREPAIN			”true/false” 	Entity does not react to pain at all.
+SET_IGNOREENEMIES		“true/false”	Pay no attention to enemies
 SET_IGNOREALERTS,//## %t="BOOL_TYPES" # Do not get enemy set by allies in area(ambush)
-SET_DONTSHOOT		”true/false”	No one will shoot at current entity
-SET_DONTFIRE		”true/false”	Current entity won’t fire weapon
-SET_NOTARGET		”true/false”	No one will target current entity as an enemy.
-SET_SHIELDS			“true/false”	NOT IMPLEMENTED
-SET_ALT_FIRE		”true/false”	Force NPC to use altfire when shooting
-SET_NO_RESPONSE		”true/false”	NPCs will do generic responses when this is on (usescripts override generic responses as well)
-SET_NO_COMBAT_TALK	”true/false”	NPCs will not do their combat talking noises when this is on
-SET_NO_ALERT_TALK	”true/false”	NPCs will not do their alert detection noises when this is on, but will still respond to alerts
+SET_DONTSHOOT			”true/false”	No one will shoot at current entity
+SET_DONTFIRE			”true/false”	Current entity won’t fire weapon
+SET_NOTARGET			”true/false”	No one will target current entity as an enemy.
+SET_SHIELDS				“true/false”	NOT IMPLEMENTED
+SET_ALT_FIRE			”true/false”	Force NPC to use altfire when shooting
+SET_NO_RESPONSE			”true/false”	NPCs will do generic responses when this is on (usescripts override generic responses as well)
+SET_NO_COMBAT_TALK		”true/false”	NPCs will not do their combat talking noises when this is on
+SET_NO_ALERT_TALK		”true/false”	NPCs will not do their alert detection noises when this is on, but will still respond to alerts
 SET_SHOT_SPACING		int		milliseconds between shots for an NPC - reset to defaults when changes weapon
-SET_FOLLOWDIST		float		How far away to stay from leader in BS_FOLLOW_LEADER bState
-SET_NO_GROUPS		”true/false”	This NPC cannot alert groups or be part of a group
-SET_FIRE_WEAPON		”true/false”	Makes NPC will hold down the fire button, until this is set to false
+SET_FOLLOWDIST			float		How far away to stay from leader in BS_FOLLOW_LEADER bState
+SET_NO_GROUPS			”true/false”	This NPC cannot alert groups or be part of a group
+SET_FIRE_WEAPON			”true/false”	Makes NPC will hold down the fire button, until this is set to false
 SET_NO_MINDTRICK		”true/false”	Makes NPC immune to jedi mind-trick
-SET_USE_CP_NEAREST	”true/false”	NPCs will use their closest combat points, not try and find ones next to the player, or flank player (good for NPCs who have no route to player – for example, when they’re on the other side of a ravine or something).
-SET_NO_ACROBATICS	”true/false”	Jedi won't jump, roll or cartwheel
-SET_CROUCHED		”true/false”	Makes entity crouch.
-SET_LEAN			”left/right/none”	NOT IMPLEMENTED
-SET_RUNNING			”true/false”	Makes entity move at runSpeed.
-SET_WALKING		”true/false”	Makes entity move at walkSpeed.
-SET_CHASE_ENEMIES	”true/false”	NPC will chase after enemies
+SET_USE_CP_NEAREST		”true/false”	NPCs will use their closest combat points, not try and find ones next to the player, or flank player (good for NPCs who have no route to player – for example, when they’re on the other side of a ravine or something).
+SET_NO_ACROBATICS		”true/false”	Jedi won't jump, roll or cartwheel
+SET_CROUCHED			”true/false”	Makes entity crouch.
+SET_LEAN				”left/right/none”	NOT IMPLEMENTED
+SET_RUNNING				”true/false”	Makes entity move at runSpeed.
+SET_WALKING				”true/false”	Makes entity move at walkSpeed.
+SET_CHASE_ENEMIES		”true/false”	NPC will chase after enemies
 SET_LOOK_FOR_ENEMIES	”true/false”	NPC will be on the lookout for enemies
-SET_FACE_MOVE_DIR	”true/false”	NOT IMPLEMENTED
-SET_DONT_FLEE		”true/false”	NPC will not run from danger
-SET_FORCED_MARCH	”true/false”	NPC will not move unless you aim at him
-SET_LOOK_TARGET		”targetname”	The NPC will turn it’s head (within its range) to look at whatever NPC/entity you specify. Note that this is automatically set when the NPC has an enemy.
+SET_FACE_MOVE_DIR		”true/false”	NOT IMPLEMENTED
+SET_DONT_FLEE			”true/false”	NPC will not run from danger
+SET_FORCED_MARCH		”true/false”	NPC will not move unless you aim at him
+SET_LOOK_TARGET			”targetname”	The NPC will turn it’s head (within its range) to look at whatever NPC/entity you specify. Note that this is automatically set when the NPC has an enemy.
 ```
 
 **Stats :**
