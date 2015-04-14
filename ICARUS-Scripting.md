@@ -988,65 +988,73 @@ SET_SABER_OFFENSE	force level	Change force offense level
 
 All Entities
 
-`SET_COUNT			int		Change an entity's count field`  
-`SET_WAIT			float		Change an entity's wait field`  
-`SET_PLAYER_USABLE	“true/false”	The entity can can be activateby the player's "use" button – this will also make the entity run its usescript when used by the player.`  
-`SET_EVENT 			event table 	NOT IMPLEMENTED`  
-`SET_PARM1 – 8		any value	Used for storing and retrieving values that will be needed by the script in various situations.  See the description of SET_PARMs in the Set Command overview above.`  
-`SET_LOOPSOUND		filename	Looping sound to play on entity.`  
-`SET_DMG_BY_HEAVY_WEAP_ONLY “true/false” When true, only a heavy weapon class missile/laser can damage this ent.`  
-`SET_SHIELDED		“true/false”	When true, ion_cannon is shielded from any kind of damage.`  
-`SET_INACTIVE			“true/false”	in lieu of using a target_activate or target_deactivate (prevents entity from being used when used by a script, player or trigger, etc.)`  
-`SET_FUNC_USABLE_VISIBLE	“true/false”	provides an alternate way of changing func_usable to be visible or not, DOES NOT AFFECT SOLID`  
+```
+SET_COUNT			int		Change an entity's count field
+SET_WAIT			float		Change an entity's wait field
+SET_PLAYER_USABLE	“true/false”	The entity can can be activateby the player's "use" button – this will also make the entity run its usescript when used by the player.
+SET_EVENT 			event table 	NOT IMPLEMENTED
+SET_PARM1 – 8		any value	Used for storing and retrieving values that will be needed by the script in various situations.  See the description of SET_PARMs in the Set Command overview above.
+SET_LOOPSOUND		filename	Looping sound to play on entity.
+SET_DMG_BY_HEAVY_WEAP_ONLY “true/false” When true, only a heavy weapon class missile/laser can damage this ent.
+SET_SHIELDED		“true/false”	When true, ion_cannon is shielded from any kind of damage.
+SET_INACTIVE			“true/false”	in lieu of using a target_activate or target_deactivate (prevents entity from being used when used by a script, player or trigger, etc.)
+SET_FUNC_USABLE_VISIBLE	“true/false”	provides an alternate way of changing func_usable to be visible or not, DOES NOT AFFECT SOLID
+```
 
 **Text Printing control:**
 
-`SET_SCROLLTEXT		int		ID of text string to print`  
-`SET_CAPTIONTEXTCOLOR	string		Color of caption text RED,WHITE,BLUE, YELLOW`  
-`SET_CENTERTEXTCOLOR	string		Color of center-printed text RED,WHITE,BLUE, YELLOW`  
-`SET_SCROLLTEXTCOLOR	string		Color of scrolling text RED,WHITE,BLUE, YELLOW`  
+```
+SET_SCROLLTEXT		int		ID of text string to print
+SET_CAPTIONTEXTCOLOR	string		Color of caption text RED,WHITE,BLUE, YELLOW
+SET_CENTERTEXTCOLOR	string		Color of center-printed text RED,WHITE,BLUE, YELLOW
+SET_SCROLLTEXTCOLOR	string		Color of scrolling text RED,WHITE,BLUE, YELLOW
+```
 
 **Non-NPC Animation:**
 These commands are for use on misc_model_breakables only
 
-`SET_STARTFRAME		int		frame to start animation sequence on`  
-`SET_ANIMFRAME		int		frame to set animation sequence to`  
-`SET_ENDFRAME*		int		frame to end animation sequence on`  
-`SET_LOOP_ANIM		“true/false”	Loop the animation sequence`  
-`SET_DISABLE_SHADER_ANIM “true/false”	Allows turning off an animating shader in a script`  
-`SET_SHADER_ANIM		“true/false”	Sets a shader with an image map to be under frame control`  
+```
+SET_STARTFRAME		int		frame to start animation sequence on
+SET_ANIMFRAME		int		frame to set animation sequence to
+SET_ENDFRAME*		int		frame to end animation sequence on
+SET_LOOP_ANIM		“true/false”	Loop the animation sequence
+SET_DISABLE_SHADER_ANIM “true/false”	Allows turning off an animating shader in a script
+SET_SHADER_ANIM		“true/false”	Sets a shader with an image map to be under frame control
+```
 
 **Other (do not affect entities):**
 
-`SET_TIMESCALE 		int		Slow down the rate of time for entire game – 1.0 is normal speed.`  
-`SET_PRECACHE		filename	The .pre file that lists all sounds that will be used in your scripts about to run. This is recommended as it will make the script run smoother since the sounds will not need to be loaded when they are played.`  
-`SET_CAMERA_GROUP	string		This is the value that the camera FOLLOW command will look at in order to determine who the camera should be pointing at. See the camera commands section for more information.`  
-`SET_CAMERA_GROUP_TAG	string		What tag on all clients to try to track.`  
-`SET_CAMERA_GROUP_Z_OFS	float	when following an ent with the camera, apply this z offset`  
-`SET_INTERFACE		“true/false”	Toggle player interface on/off`  
-`SET_CINEMATIC_SKIPSCRIPT script file path  Script to run if someone skips the cinematic that is currently running.`  
-`SET_VIDEO_FADE_IN		“true/false”	Makes video playback fade in when it starts`  
-`SET_VIDEO_FADE_OUT	“true/false”	Makes video playback fade out when it ends`  
-`SET_ADJUST_AREA_PORTALS “true/false”	Only set this on things you move with script commands that you *want* to open/close area portals. Default is off.`  
-`SET_SECRET_AREA_FOUND	“true/false”	Increment secret areas found counter`  
-`SET_END_SCREENDISSOLVE	“true/false”	End of game dissolve into star background and credits`  
-`SET_USE_SUBTITLES		“true/false”	When true NPC will always display subtitle regardless of subtitle setting`  
-`SET_CLEAN_DAMAGING_ENTS “true/false”	Removes entities that could muck up cinematics (explosives, turrets, seekers)`  
-`SET_HUD			“true/false”	Turns on/off HUD`  
-`SET_MUSIC_STATE		music states	Set the state of the dynamic music`  
-`SET_OBJECTIVE_SHOW	objectives	Show objective on mission screen`  
-`SET_OBJECTIVE_HIDE	objectives 	Hide objective from mission screen`  
-`SET_OBJECTIVE_SUCCEEDED objectives 	Mark objective as completed`  
-`SET_OBJECTIVE_FAILED	objectives 	Mark objective as failed`  
-`SET_MISSIONSTATUSACTIVE	objectives 	Turns on Mission Status Screen`  
-`SET_MISSION_STATUS_SCREEN objectives 	Display Mission Status screen before advancing to next level`  
-`SET_MISSIONFAILED		“missionfailed”	Mission failed screen activates`  
-`SET_MISSIONSTATUSTEXT	“statustext"	Text to appear in mission status screen`  
-`SET_TACTICAL_SHOW	“tactical”	Show tactical info on mission objectives screen`  
-`SET_TACTICAL_HIDE		“tactical”	Hide tactical info on mission objectives screen`  
-`SET_OBJECTIVE_CLEARALL			Force all objectives to be hidden`  
-`SET_MENU_SCREEN		menuscreens	NOT IMPLEMENTED`  
-`SET_CLOSINGCREDITS			Show closing credits`  
+```
+SET_TIMESCALE 		int		Slow down the rate of time for entire game – 1.0 is normal speed.
+SET_PRECACHE		filename	The .pre file that lists all sounds that will be used in your scripts about to run. This is recommended as it will make the script run smoother since the sounds will not need to be loaded when they are played.
+SET_CAMERA_GROUP	string		This is the value that the camera FOLLOW command will look at in order to determine who the camera should be pointing at. See the camera commands section for more information.
+SET_CAMERA_GROUP_TAG	string		What tag on all clients to try to track.
+SET_CAMERA_GROUP_Z_OFS	float	when following an ent with the camera, apply this z offset
+SET_INTERFACE		“true/false”	Toggle player interface on/off
+SET_CINEMATIC_SKIPSCRIPT script file path  Script to run if someone skips the cinematic that is currently running.
+SET_VIDEO_FADE_IN		“true/false”	Makes video playback fade in when it starts
+SET_VIDEO_FADE_OUT	“true/false”	Makes video playback fade out when it ends
+SET_ADJUST_AREA_PORTALS “true/false”	Only set this on things you move with script commands that you *want* to open/close area portals. Default is off.
+SET_SECRET_AREA_FOUND	“true/false”	Increment secret areas found counter
+SET_END_SCREENDISSOLVE	“true/false”	End of game dissolve into star background and credits
+SET_USE_SUBTITLES		“true/false”	When true NPC will always display subtitle regardless of subtitle setting
+SET_CLEAN_DAMAGING_ENTS “true/false”	Removes entities that could muck up cinematics (explosives, turrets, seekers)
+SET_HUD			“true/false”	Turns on/off HUD
+SET_MUSIC_STATE		music states	Set the state of the dynamic music
+SET_OBJECTIVE_SHOW	objectives	Show objective on mission screen
+SET_OBJECTIVE_HIDE	objectives 	Hide objective from mission screen
+SET_OBJECTIVE_SUCCEEDED objectives 	Mark objective as completed
+SET_OBJECTIVE_FAILED	objectives 	Mark objective as failed
+SET_MISSIONSTATUSACTIVE	objectives 	Turns on Mission Status Screen
+SET_MISSION_STATUS_SCREEN objectives 	Display Mission Status screen before advancing to next level
+SET_MISSIONFAILED		“missionfailed”	Mission failed screen activates
+SET_MISSIONSTATUSTEXT	“statustext"	Text to appear in mission status screen
+SET_TACTICAL_SHOW	“tactical”	Show tactical info on mission objectives screen
+SET_TACTICAL_HIDE		“tactical”	Hide tactical info on mission objectives screen
+SET_OBJECTIVE_CLEARALL			Force all objectives to be hidden
+SET_MENU_SCREEN		menuscreens	NOT IMPLEMENTED
+SET_CLOSINGCREDITS			Show closing credits
+```
 
 # TABLES
 
@@ -1062,64 +1070,74 @@ Read the included anims.h file in the “gamesource” directory where BehavEd i
 
 ### Behavior State Table
 
-`BS_DEFAULT	  	The default behavior for this NPC.  This is what you will use 90% of the time.  Use the “behavioral” SET commands listed in the “NPC-Only Set Fields “section to modify their behavior. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.`  
-`BS_ADVANCE_FIGHT* Head to captureGoal and fight along the way, continues when reached captureGoal.`  
-`BS_FOLLOW_LEADER Follow your leader and shoot any enemies you come across`  
-`BS_JUMP*		Face navgoal and jump to it`  
-`BS_REMOVE		Once the player is out of viewrange of the NPC, it will remove itself.`  
-`BS_SEARCH	From your homewaypoint, repeatedly search a random branch and return.`  
-`BS_WANDER		Wander through the waypoint network aimlessly.`  
-`BS_NOCLIP		Moves through walls, etc.`  
-`BS_CINEMATIC	Does nothing but face it's angles and move to a goal if it has one`  
-`BS_SLEEP		NOT IMPLEMENTED`  
+```
+BS_DEFAULT	  	The default behavior for this NPC.  This is what you will use 90% of the time.  Use the “behavioral” SET commands listed in the “NPC-Only Set Fields “section to modify their behavior. NOTE: in JK2, an entity’s default behavior (BS_DEFAULT) is controlled by the weapon they have equipped.  If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.
+BS_ADVANCE_FIGHT* Head to captureGoal and fight along the way, continues when reached captureGoal.
+BS_FOLLOW_LEADER Follow your leader and shoot any enemies you come across
+BS_JUMP*		Face navgoal and jump to it
+BS_REMOVE		Once the player is out of viewrange of the NPC, it will remove itself.
+BS_SEARCH	From your homewaypoint, repeatedly search a random branch and return.
+BS_WANDER		Wander through the waypoint network aimlessly.
+BS_NOCLIP		Moves through walls, etc.
+BS_CINEMATIC	Does nothing but face it's angles and move to a goal if it has one
+BS_SLEEP		NOT IMPLEMENTED
+```
 
 ### Weapons Table
 
-`Drop				drop current weapon`  
-`WP_NONE			no weapon`  
-`WP_SABER`  
-`WP_BRYAR_PISTOL`  
-`WP_BLASTER`  
-`WP_DISRUPTOR`  
-`WP_BOWCASTER`  
-`WP_REPEATER`  
-`WP_DEMP2`  
-`WP_FLECHETTE`  
-`WP_ROCKET_LAUNCHER`  
-`WP_THERMAL`  
-`WP_TRIP_MINE`  
-`WP_DET_PACK`  
-`WP_STUN_BATON`  
-`WP_MELEE			For humanoid NPCs and the player, this is the fists`  
-`WP_EMPLACED_GUN`  
-`WP_BOT_LASER		Probe droid - Laser blast`  
-`WP_TURRET			turret guns `  
-`WP_ATST_MAIN`  
-`WP_ATST_SIDE`  
-`WP_TIE_FIGHTER`  
-`WP_RAPID_FIRE_CONC`  
-`WP_BLASTER_PISTOL	Blaster pistol for enemy NPCs (like Imperials)`  
+```
+Drop				drop current weapon
+WP_NONE			no weapon
+WP_SABER
+WP_BRYAR_PISTOL
+WP_BLASTER
+WP_DISRUPTOR
+WP_BOWCASTER
+WP_REPEATER
+WP_DEMP2
+WP_FLECHETTE
+WP_ROCKET_LAUNCHER
+WP_THERMAL
+WP_TRIP_MINE
+WP_DET_PACK
+WP_STUN_BATON
+WP_MELEE			For humanoid NPCs and the player, this is the fists
+WP_EMPLACED_GUN
+WP_BOT_LASER		Probe droid - Laser blast
+WP_TURRET			turret guns
+WP_ATST_MAIN
+WP_ATST_SIDE
+WP_TIE_FIGHTER
+WP_RAPID_FIRE_CONC
+WP_BLASTER_PISTOL	Blaster pistol for enemy NPCs (like Imperials)
+```
 
 ### Team Table
 
-`TEAM_FREE			No team`  
-`TEAM_PLAYER		Player and his allies`  
-`TEAM_ENEMY			All enemies`  
-`TEAM_NEUTRAL		Most droids`  
+```
+TEAM_FREE			No team
+TEAM_PLAYER		Player and his allies
+TEAM_ENEMY			All enemies
+TEAM_NEUTRAL		Most droids
+```
 
 ### Item Table
 
-`INV_ELECTROBINOCULARS	Binoculars`  
-`INV_BACTA_CANISTER	Bacta Canister`  
-`INV_SEEKER			Inquisitor`  
-`INV_LIGHTAMP_GOGGLES	Lightamp Goggles`  
-`INV_SENTRY			Portable Assault Sentry`  
+```
+INV_ELECTROBINOCULARS	Binoculars
+INV_BACTA_CANISTER	Bacta Canister
+INV_SEEKER			Inquisitor
+INV_LIGHTAMP_GOGGLES	Lightamp Goggles
+INV_SENTRY			Portable Assault Sentry
+```
 
 ### Music States Table
 
-`DM_AUTO			let the game determine the dynamic music as normal`  
-`DM_SILENCE			stop the music`  
-`DM_EXPLORE			force the exploration music to play`  
-`DM_ACTION			force the action music to play`  
-`DM_BOSS			force the boss battle music to play (if there is any)`  
-`DM_DEATH			force the "player dead" music to play`  
+```
+DM_AUTO			let the game determine the dynamic music as normal
+DM_SILENCE			stop the music
+DM_EXPLORE			force the exploration music to play
+DM_ACTION			force the action music to play
+DM_BOSS			force the boss battle music to play (if there is any)
+DM_DEATH			force the "player dead" music to play
+```
