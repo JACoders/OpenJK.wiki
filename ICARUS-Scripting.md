@@ -989,13 +989,13 @@ SET_SABER_OFFENSE			force level		Change force offense level
 **All Entities**
 
 ```
-SET_COUNT					int		Change an entity's count field
-SET_WAIT					float		Change an entity's wait field
+SET_COUNT					int				Change an entity's count field
+SET_WAIT					float			Change an entity's wait field
 SET_PLAYER_USABLE			“true/false”	The entity can can be activateby the player's "use" button – this will also make the entity run its usescript when used by the player.
 SET_EVENT 					event table 	NOT IMPLEMENTED
-SET_PARM1 – 8					any value	Used for storing and retrieving values that will be needed by the script in various situations.  See the description of SET_PARMs in the Set Command overview above.
-SET_LOOPSOUND				filename	Looping sound to play on entity.
-SET_DMG_BY_HEAVY_WEAP_ONLY	“true/false” When true, only a heavy weapon class missile/laser can damage this ent.
+SET_PARM1 – 8				any value		Used for storing and retrieving values that will be needed by the script in various situations.  See the description of SET_PARMs in the Set Command overview above.
+SET_LOOPSOUND				filename		Looping sound to play on entity.
+SET_DMG_BY_HEAVY_WEAP_ONLY	“true/false”	When true, only a heavy weapon class missile/laser can damage this ent.
 SET_SHIELDED				“true/false”	When true, ion_cannon is shielded from any kind of damage.
 SET_INACTIVE				“true/false”	in lieu of using a target_activate or target_deactivate (prevents entity from being used when used by a script, player or trigger, etc.)
 SET_FUNC_USABLE_VISIBLE		“true/false”	provides an alternate way of changing func_usable to be visible or not, DOES NOT AFFECT SOLID
