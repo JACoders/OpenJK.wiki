@@ -2,7 +2,7 @@ ICARUS is the scripting language used by the Jedi Knight series games for defini
 
 The following is the official, comprehensive manual on the ICARUS scripting language and its general user interface front-end software, BehavEd.
 
-BehavEd is available to download as part of the official Jedi Academy SDK, released by Raven Software.
+BehavEd is available to download as part of the [Jedi Academy SDK](http://jkhub.org/files/file/389-jedi-academy-public-sdk/), released by Raven Software.
 
 ***
 
