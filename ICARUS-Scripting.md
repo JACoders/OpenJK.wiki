@@ -53,9 +53,9 @@ e – A normal command
 _Commands:_  
 (For detailed descriptions, see each command’s individual description later in this document)
 
-flush	if	loop	affect	run	wait	action	sound	move	rotate	use	kill
-remove	print	rem	declare	free	get	random	set	camera	task	do	wait
-dowait	walkTo	runTo
+`flush	if	loop	affect	run	wait	action	sound	move	rotate	use	kill`
+`remove	print	rem	declare	free	get	random	set	camera	task	do	wait`
+`dowait	walkTo	runTo`
 
 ### Editing Your Commands
 
