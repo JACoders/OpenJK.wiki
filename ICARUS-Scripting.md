@@ -1048,11 +1048,11 @@ SET_OBJECTIVE_FAILED		objectives 			Mark objective as failed
 SET_MISSIONSTATUSACTIVE		objectives 			Turns on Mission Status Screen
 SET_MISSION_STATUS_SCREEN	objectives 			Display Mission Status screen before advancing to next level
 SET_MISSIONFAILED			“missionfailed”		Mission failed screen activates
-SET_MISSIONSTATUSTEXT		“statustext"			Text to appear in mission status screen
+SET_MISSIONSTATUSTEXT		“statustext"		Text to appear in mission status screen
 SET_TACTICAL_SHOW			“tactical”			Show tactical info on mission objectives screen
 SET_TACTICAL_HIDE			“tactical”			Hide tactical info on mission objectives screen
 SET_OBJECTIVE_CLEARALL							Force all objectives to be hidden
-SET_MENU_SCREEN				menuscreens				NOT IMPLEMENTED
+SET_MENU_SCREEN				menuscreens			NOT IMPLEMENTED
 SET_CLOSINGCREDITS								Show closing credits
 ```
 
