@@ -94,10 +94,12 @@ print ( “Hello!” )
 
 But then, after the first two commands have been run, another script is run on the entity that does this:
 
-`flush()`  
-`set ( “SET_LOOK_FOR_ENEMIES”, “true” )`  
-`set ( “SET_WALKING”, “false” )`  
-`print( “I kill you!” )`  
+```
+flush()
+set ( “SET_LOOK_FOR_ENEMIES”, “true” )
+set ( “SET_WALKING”, “false” )
+print( “I kill you!” )
+```
 
 The “flush” command will clear out any commands that haven’t run yet in the first script.  Assuming this second script ran before the wait and print commands of the first script were executed, the NPC would now ignore those altogether, go into a Hunt and Kill Behavior State and print “I kill you!”.  It would never wait the 3 seconds and print “Hello” – those commands have been “flushed”.
 
@@ -105,30 +107,36 @@ Flushes are useful for clearing previous scripts that are running in loops.  A f
 
 **loop** – is a simple command that allows you to execute a sequence of commands repeatedly.  So instead of:  
 
-`wait ( 3000 )`  
-`print ( “Hello World!” )`  
-`wait ( 3000 )`  
-`print ( “Hello World!” )`  
-`wait ( 3000 )`  
-`print ( “Hello World!” )`  
-`wait ( 3000 )`  
-`print ( “Hello World!” )`  
+```
+wait ( 3000 )
+print ( “Hello World!” )
+wait ( 3000 )
+print ( “Hello World!” )
+wait ( 3000 )
+print ( “Hello World!” )
+wait ( 3000 )
+print ( “Hello World!” )
+```
 
 You could simply use:
 
-`Loop ( 4 )`  
-`{`  
-`wait ( 3000 )`  
-`print ( “Hello World!” )`  
-`}`  
+```
+Loop ( 4 )
+{
+	wait ( 3000 )
+	print ( “Hello World!” )
+}
+```
 
 If you wish a loop to continue forever, put a “-1” in the loop number.
 
-`Loop ( -1 )`  
-`{`  
-`wait ( 3000 )`  
-`print ( “Hello World!” )`  
-`}`  
+```
+Loop ( -1 )
+{
+	wait ( 3000 )
+	print ( “Hello World!” )
+}
+```
 
 This will make these two commands repeat forever or until these commands are flushed.
 
@@ -136,9 +144,11 @@ This will make these two commands repeat forever or until these commands are flu
 
 For example:
 
-`print( “Hello…” )`  
-`wait( 1000 )`  
-`print( “World!”)`  
+```
+print( “Hello…” )
+wait( 1000 )
+print( “World!”)
+```
 
 Will make the script print “Hello…”, wait a second, then print “World!”.
 
@@ -146,44 +156,52 @@ Will make the script print “Hello…”, wait a second, then print “World!�
 
 The simple format is:
 
-`if ( value1 = value2 )`  
-`{`  
-`print( “Hello World!” )`  
-`}`  
+```
+if ( value1 = value2 )
+{
+	print( “Hello World!” )
+}
+```
 
 The only values you can check are variables and values you obtain using the “get” command.
 
 For example:
 
-`if ( get(FLOAT, “health”) > 0 )`  
-`{`  
-`print( “Hello World!” )`  
-`}`  
+```
+if ( get(FLOAT, “health”) > 0 )
+{
+	print( “Hello World!” )
+}
+```
 
 More on the variables and the “get” command later…
 
 You may also put an “else” block of commands after the if command:
 
-`if ( get(FLOAT, “health”) > 0 )`  
-`{`  
-`print( “Hello World!” )`  
-`}`  
-`else`  
-`{`  
-`print( “Hey, I’m dead!” )`  
-`}`  
+```
+if ( get(FLOAT, “health”) > 0 )
+{
+	print( “Hello World!” )
+}
+else
+{
+	print( “Hey, I’m dead!” )
+}
+```
 
 NOTE: The “else” command is not yet available in the BehavEd editor...
 
 **affect** – This command is used to send a block of commands to an entity other than the one running the current script.  For example:
 
-`Print( “Hello, Fred!”)`  
+```
+Print( “Hello, Fred!”)
 
-`Affect ( “Fred”, FLUSH )`  
-`{`  
-	`wait( 1000 )`  
-	`print( “Leave me alone!” )`  
-`}`  
+Affect ( “Fred”, FLUSH )
+{
+	wait( 1000 )
+	print( “Leave me alone!” )
+}
+```
 
 In the above example, the entity running the script will print “Hello, Fred!”, then tells fred to wait a second and respond with “Leave me alone!”
 
@@ -199,15 +217,17 @@ It’s important to remember that an affect simply dumps commands onto another e
 
 For example:
 
-`Print( “Hello, Fred!”)`  
+```
+Print( “Hello, Fred!”)
 
-`Affect ( “Fred”, FLUSH )`  
-`{`  
-	`wait( 1000 )`  
-	`print( “Leave me alone!” )`  
-`}`  
+Affect ( “Fred”, FLUSH )
+{
+	wait( 1000 )
+	print( “Leave me alone!” )
+}
 
-`print( “Damn you to Hell, Fred!” )`  
+print( “Damn you to Hell, Fred!” )
+```
 
 This will not wait until Fred is done talking before printing “Damn you to Hell, Fred!”.  What will happen is something like this:
 
@@ -219,16 +239,18 @@ Then, a second later, Fred will say:
 
 This is because “affects” complete instantly for the script the affect is in.  If you wanted the reply to Fred to wait a second after Fred spoke, this is what you would do.
 
-`Print( “Hello, Fred!”)`  
+```
+Print( “Hello, Fred!”)
 
-`Affect ( “Fred”, FLUSH )`  
-`{`  
-	`wait( 1000 )`  
-	`print( “Leave me alone!” )`  
-`}`  
+Affect ( “Fred”, FLUSH )
+{
+	wait( 1000 )
+	print( “Leave me alone!” )
+}
 
-`wait( 2000 )`  
-`print( “Damn you to Hell, Fred!” )`  
+wait( 2000 )
+print( “Damn you to Hell, Fred!” )
+```
 
 The reason you wait two seconds is because you and Fred are now running your scripts simultaneously.  You have to wait for the one second before Fred speaks and wait another second before you speak.
 
@@ -238,15 +260,19 @@ This is a very important rule and is easy to forget.  Always remember: affects a
 
 Say you have a script like so:
 
-`print( “Hello World!” )`  
-`run( “test/response” )`  
-`wait( 1000 )`  
-`print( “Oh well, I give up.” )`  
+```
+print( “Hello World!” )
+run( “test/response” )
+wait( 1000 )
+print( “Oh well, I give up.” )
+```
 
 and a script named “test/response” like so:
 
-`wait( 1000 )`  
-`print( “I said Helloooo World!” )`  
+```
+wait( 1000 )
+print( “I said Helloooo World!” )
+```
 
 What would happen when you ran the first script is this:
 
@@ -270,10 +296,12 @@ Tasks are a way of making your script wait for certain commands to finish before
 
 The general format for creating a task is as such:
 
-`task ( “TASKNAME” )`  
-`{`  
-	`commands…`  
-`}`  
+```
+task ( “TASKNAME” )
+{
+	commands…
+}
+```  
 
 The TASKNAME is anything you want, though you should not use the same TASKNAME for two different tasks.
 
@@ -301,28 +329,32 @@ One of the most important things about tasks to remember is this:  _A task is un
 
 For example:
 
-`task ( “Go to the door” )`  
-`{`  
-	`commands…`  
-`}`  
+```
+task ( “Go to the door” )
+{
+	commands…
+}
 
-`affect ( “Fred”, FLUSH )`  
-`{`  
-	`dowait ( “Go to the door”);`  
-`}`  
+affect ( “Fred”, FLUSH )
+{
+	dowait ( “Go to the door”);
+}
+```
 
 Is incorrect.  “Fred” has no idea whatsoever what the task “Go to the door” is, because that task was defined on the entity that affected “Fred”, not on “Fred” himself!
 
 The correct way:
 
-`affect ( “Fred”, FLUSH )`  
-`{`  
-`task ( “Go to the door” )`  
-`{`  
-	`commands…`  
-`}`  
-	`dowait ( “Go to the door”);`  
-`}`  
+```
+affect ( “Fred”, FLUSH )
+{
+	task ( “Go to the door” )
+	{
+		commands…
+	}
+	dowait ( “Go to the door”);
+}
+```
 
 This is a common error at first, but you will get used to it.
 
@@ -330,26 +362,30 @@ The final thing you should remember about tasks is you should define them only o
 
 For example:
 
-`loop ( 50 )`  
-`{`  
-`task ( “Go to the door” )`   
-`{`  
-	`commands…`  
-`}`  
-	`dowait ( “Go to the door”);`  
-`}`  
+```
+loop ( 50 )
+{
+	task ( “Go to the door” )
+	{
+		commands…
+	}
+	dowait ( “Go to the door”);
+}
+```
 
 Is incorrect.  This is going to define the “Go to the door” task 50 times!  What you want to do is:
 
-`task ( “Go to the door” )`  
-`{`  
-	`commands…`  
-`}`  
+```
+task ( “Go to the door” )
+{
+	commands…
+}
 
-`loop ( 50 )`  
-`{`  
-	`dowait ( “Go to the door”);`  
-`}`  
+loop ( 50 )
+{
+	dowait ( “Go to the door”);
+}
+```
 
 This way, you define the task only once, but execute it 50 times, as you intended.
 
@@ -358,29 +394,32 @@ sound( CHANNEL, filename )
 
 The sound command is used to play a sound.  There are several channels you can play a sound on.  Playing a sound on a channel that is already in use will cut off the previous sound.
 
-`CHAN_AUTO		Auto-picks an empty channel to play sound on`  
-`CHAN_LOCAL		menu sounds, etc`  
-`CHAN_WEAPON	plays on weapon sound channel `  
-`CHAN_VOICE		Voice sounds cause mouth animation and attenuate slowly`  
-`CHAN_VOICE_ATTEN	Causes mouth animation, use normal sound falloff (attenuates faster)`  
-`CHAN_ITEM		plays on item sound channel`  
-`CHAN_BODY		plays on body sound channel (footsteps, impact sounds, etc.)`  
-`CHAN_AMBIENT	added for ambient sounds`  
-`CHAN_LOCAL_SOUND chat messages, etc`  
-`CHAN_ANNOUNCER	announcer voices, etc, plays globally`  
-`CHAN_LESS_ATTEN	attenuates similar to chan_voice, but uses CHAN_AUTO’s empty `  
-`channel auto-pick behavior`  
-`CHAN_MENU1,		menu stuff, etc`  
-`CHAN_VOICE_GLOBAL Causes mouth animation and is broadcast, like announcer`  
+```
+CHAN_AUTO		Auto-picks an empty channel to play sound on
+CHAN_LOCAL		menu sounds, etc
+CHAN_WEAPON	plays on weapon sound channel
+CHAN_VOICE		Voice sounds cause mouth animation and attenuate slowly
+CHAN_VOICE_ATTEN	Causes mouth animation, use normal sound falloff (attenuates faster)
+CHAN_ITEM		plays on item sound channel
+CHAN_BODY		plays on body sound channel (footsteps, impact sounds, etc.)
+CHAN_AMBIENT	added for ambient sounds
+CHAN_LOCAL_SOUND chat messages, etc
+CHAN_ANNOUNCER	announcer voices, etc, plays globally
+CHAN_LESS_ATTEN	attenuates similar to chan_voice, but uses CHAN_AUTO’s empty channel auto-pick behavior
+CHAN_MENU1,		menu stuff, etc
+CHAN_VOICE_GLOBAL Causes mouth animation and is broadcast, like announcer
+```
 
 To wait for a voice sound to finish before continuing a script:
 
-`task( “say hello” )`  
-`{`  
-	`sound( CHAN_VOICE, “sound/voice/test/helloworld.wav” )`  
-`}`  
+```
+task( “say hello” )
+{
+	sound( CHAN_VOICE, “sound/voice/test/helloworld.wav” )
+}
 
-`print( “Hello yourself! )`  
+print( “Hello yourself! )
+```
 
 You can also wait for sounds played on CHAN_VOICE_ATTEN and CHAN_VOICE_GLOBAL channels. You cannot wait for sounds played on any of the other channels.
 
@@ -526,12 +565,14 @@ Get( FLOAT/VECTOR/STRING, “” )
 
 Anything you can set, you can get.  Get is used to copy a value from one Set field/variable to another and in “if” statements.
 
-`set(“SET_PARM1”, “Fred”)`  
+```
+set(“SET_PARM1”, “Fred”)
 
-`if( get(STRING, “SET_PARM1”) = “Fred” )`  
-`{`  
-	`print(“Hello World!”)`  
-`}`  
+if( get(STRING, “SET_PARM1”) = “Fred” )
+{
+	print(“Hello World!”)
+}
+```
 
 Note that you must specify what type of info you want to ”get” from the variable whose name you specify.  This should match what you’ll be storing the “get” in or comparing it to.  Valid types are STRING, VECTOR and FLOAT.
 
@@ -542,19 +583,23 @@ In BehavEd, “Get” is accessed by hitting the “helper” button when you’
 
 All variables must be declared before being used.  Provide the type of the new variable and the name.
 
-`declare( FLOAT, “counter” )`  
-`declare( VECTOR, “position” )`  
-`declare( STRING, “myName” )`  
+```
+declare( FLOAT, “counter” )
+declare( VECTOR, “position” )
+declare( STRING, “myName” )
+```
 
 You can then set the variable like so:  
 `set( “myName”, “Fred” )`  
 
 Then you can get the variable any time you want, for instance, in an if statement:  
 
-`If ( get(STRING, “myName”) = “Fred” )`  
-`{`  
-	`print( “Hello, World!” )`  
-`}`  
+```
+If ( get(STRING, “myName”) = “Fred” )
+{
+	print( “Hello, World!” )
+}
+```
 
 When you’re done with the variable you can free it:
 
@@ -625,25 +670,27 @@ A simple example:
 
 On your map, you have an NPC, who you want to walk between three navgoals, called “nav1”, “nav2”, “nav3”, etc.  Here’s the script you would normally write:
 
-`set( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )`  
-`set( “SET_WALKING”, “true” )`  
-`Loop( -1 )`  
-`{`  
-`task( “walk to nav1” )`  
-`{`  
-	`set( “SET_NAVGOAL”, “nav1” )`  
-`}`  
+```
+set( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )
+set( “SET_WALKING”, “true” )
+Loop( -1 )
+{
+	task( “walk to nav1” )
+	{
+		set( “SET_NAVGOAL”, “nav1” )
+	}
 
-`task( “walk to nav2” )`  
-`{`  
-	`set( “SET_NAVGOAL”, “nav2” )`  
-`}`  
+	task( “walk to nav2” )
+	{
+		set( “SET_NAVGOAL”, “nav2” )
+	}
 
-`task( “walk to nav3” )`  
-`{`  
-	`set( “SET_NAVGOAL”, “nav3” )`  
-`}`  
-`}`  
+	task( “walk to nav3” )
+	{
+		set( “SET_NAVGOAL”, “nav3” )
+	}
+}
+```
 
 Simple enough, your guy will now walk between the three navgoals forever.
 
@@ -652,37 +699,43 @@ Here’s where parms come in.
 
 On the first NPC, walking to the “nav” set of navgoals, set these values in the map editor:
 
+```
 parm1		nav1
 parm2		nav2
 parm3		nav3
+```
 
 On the second NPC, walking to the “point” set of navgoals, set these values in the map editor:
 
+```
 parm1		point1
 parm2		point2
 parm3		point3
+```
 
 Then, both NPCs can run the same script, which looks like this:
 
-`set( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )`  
-`set( “SET_WALKING”, “true” )`  
-`Loop( -1 )`  
-`{`  
-`task( “walk to nav1” )`  
-`{`  
-	`set( “SET_NAVGOAL”, get( STRING, “SET_PARM1” ) )`  
-`}`  
+```
+set( “SET_BEHAVIORSTATE”, “BS_DEFAULT” )
+set( “SET_WALKING”, “true” )
+Loop( -1 )
+{
+	task( “walk to nav1” )
+	{
+		set( “SET_NAVGOAL”, get( STRING, “SET_PARM1” ) )
+	}
 
-`task( “walk to nav2” )`  
-`{`  
-	`set( “SET_NAVGOAL”, get( STRING, “SET_PARM2” ) )`  
-`}`  
+	task( “walk to nav2” )
+	{
+		set( “SET_NAVGOAL”, get( STRING, “SET_PARM2” ) )
+	}
 
-`task( “walk to nav3” )`  
-`{`  
-	`set( “SET_NAVGOAL”, get( STRING, “SET_PARM3” ) )`  
-`}`  
-`}`  
+	task( “walk to nav3” )
+	{
+		set( “SET_NAVGOAL”, get( STRING, “SET_PARM3” ) )
+	}
+}
+```
 
 Each get command will get the corresponding navgoal name that was stored in the entity’s parms in the map editor.
 
@@ -707,24 +760,25 @@ Note that “targetname” and “NPC_targetname” are virtually synonymous
 
 Behavior Sets :
 
-`Set Field Name			Parm Type	Description					`  
-`SET_ANGERSCRIPT		_script file path_	Run the first time an NPC acquires an enemy.`  
-`SET_ATTACKSCRIPT		_script file path_ 	Script run when this entity attacks`  
-`SET_AWAKESCRIPT		_script file path_	Script run when entity is startled by an event.`  
-`SET_BLOCKEDSCRIPT	`script file path`	Script run when entity is blocked by another entity and unable to move.`  
-`SET_DEATHSCRIPT		_script file path_	Script run when you are killed.  Note that if you have SET_UNDYING set to “true”, this script will execute when you get down to 1 health.`  
-`SET_DELAYEDSCRIPT	`script file path`	Script to run after a certain amount of time has passed (see “SET_DELAYSCRIPTTIME”)`  
-`SET_FFIRESCRIPT 		`script file path`	Script to run when player has shot own team repeatedly`  
-`SET_FFDEATHSCRIPT 	`script file path`	Script to run when player kills a teammate`  
-`SET_FLEESCRIPT		`script file path`	Script to run when entity is hit and has less than 1/3 of it’s initial health`  
-`SET_LOSTENEMYSCRIPT	`script file path`	Script run when enemy cannot navigate to his target and gives up.`  
-`SET_MINDTRICKSCRIPT	`script file path`	Script to run when player uses jedi mind trick on `  
-`the NPC.`  
-`SET_PAINSCRIPT		`script file path`	Script run when entity is hit, presuming “ignorepain” is not set to true.`  
-`SET_SPAWNSCRIPT		`script file path`	Script run when entity is spawned. `  
-`SET_STUCKSCRIPT		`script file path`	Script run when entity is blocked by world and cannot manuever around in any way. `  
-`SET_USESCRIPT		`script file path`	Script run when entity is ‘used’ by another entity. The field that must be set on an NPC for being used by another entity is “NPC_targetname”.  So if you wanted a trigger to use an NPC, set the triggers “target” key to “Joe” (for example) and the NPC’s “NPC_targetname” key to “Joe”.  This can be applied to non-NPCs as well.`  
-`SET_VICTORYSCRIPT		`script file path`	Script run when entity kills someone.`  
+```
+Set Field Name			Parm Type	Description
+SET_ANGERSCRIPT		_script file path_	Run the first time an NPC acquires an enemy.
+SET_ATTACKSCRIPT		_script file path_ 	Script run when this entity attacks
+SET_AWAKESCRIPT		_script file path_	Script run when entity is startled by an event.
+SET_BLOCKEDSCRIPT	_script file path_	Script run when entity is blocked by another entity and unable to move.
+SET_DEATHSCRIPT		_script file path_	Script run when you are killed. Note that if you have SET_UNDYING set to “true”, this script will execute when you get down to 1 health.
+SET_DELAYEDSCRIPT	_script file path_	Script to run after a certain amount of time has passed (see “SET_DELAYSCRIPTTIME”)
+SET_FFIRESCRIPT 		_script file path_	Script to run when player has shot own team repeatedly
+SET_FFDEATHSCRIPT 	_script file path_	Script to run when player kills a teammate
+SET_FLEESCRIPT		_script file path_	Script to run when entity is hit and has less than 1/3 of it’s initial health
+SET_LOSTENEMYSCRIPT	_script file path_	Script run when enemy cannot navigate to his target and gives up.
+SET_MINDTRICKSCRIPT	_script file path_	Script to run when player uses jedi mind trick on the NPC.
+SET_PAINSCRIPT		_script file path_	Script run when entity is hit, presuming “ignorepain” is not set to true.
+SET_SPAWNSCRIPT		_script file path_	Script run when entity is spawned.
+SET_STUCKSCRIPT		_script file path_	Script run when entity is blocked by world and cannot manuever around in any way.
+SET_USESCRIPT		_script file path_	Script run when entity is ‘used’ by another entity. The field that must be set on an NPC for being used by another entity is “NPC_targetname”.  So if you wanted a trigger to use an NPC, set the triggers “target” key to “Joe” (for example) and the NPC’s “NPC_targetname” key to “Joe”.  This can be applied to non-NPCs as well.
+SET_VICTORYSCRIPT		_script file path_	Script run when entity kills someone.
+```
 
 Note that the script file path should strip off everything from Q:\quake\baseq3\real_scripts\… and does not take a file extension.  So if you wanted to use the script at   
 “Q:\quake\baseq3\real_scripts\test\getmad.scr”   
