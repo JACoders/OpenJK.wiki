@@ -13,7 +13,7 @@ BehavEd is a drag and drop interface for building scripts.  On the left you’ll
 
 ### BehavEd Command Buttons
 
-**Actions**
+**Actions**  
 Add – Add selected command to the script window (same as double-clicking on the command)  
 Delete – Delete the selected line from the script  
 Edit – Edit the selected line (same as double-clicking on the line)  
@@ -21,37 +21,38 @@ Clone – Copy the selected line and paste the copy on the next line
 Copy – Copy the selected line to the buffer  
 Paste – Paste the line in the buffer to the line after the currently selected line  
 
-**File**
+**File**  
 New – Start a new script  
 Open – Open an existing script  
 Append – Append an existing script to the end of the one you’re editing.  
 Save – Save your script under it’s current name  
 Save As… - Name and save your script  
 
-**Application**
+**Application**  
 Preferences – Brings up the list of directories BehavEd should look fo certain files in.  
 About… - Some information about BehavEd  
 Exit – Quit BehavEd  
 
-**Treeview Options**
+**Treeview Options**  
 Show Types – Turns on the showing of the types of all values and strings and table entries.  
 %g floats – Shows all floats with several decimal places (default shows only decimal places used)  
 
 **Compile!** – Process your script so that it is ready to be run in the game by ICARUS.
 
-**The Feedback Window**
+**The Feedback Window**  
 All errors and messaged related to compiling a script will appear in the bottom white window.  If a script compiled successfully you will see a smiley face and the text “OK”.  Otherwise, it will report the error.
 
-**ICARUS Command List**
+**ICARUS Command List**  
 You can add a command to your script (displayed in the large central window) by either dragging a command from this list to that window or double clicking on it.  If you simply highlight a command, information about it will appear just above the Feedback Window.
 
-_Key:_
+_Key:_  
 {} – Indicates a command that can be expanded to contain other commands.  
 e – A normal command  
 [] – A macro, essentially a group of commands.  
 
-_Commands:_
+_Commands:_  
 (For detailed descriptions, see each command’s individual description later in this document)
+
 flush	if	loop	affect	run	wait	action	sound	move	rotate	use	kill
 remove	print	rem	declare	free	get	random	set	camera	task	do	wait
 dowait	walkTo	runTo
