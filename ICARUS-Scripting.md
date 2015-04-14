@@ -762,22 +762,23 @@ Behavior Sets :
 
 ```
 Set Field Name			Parm Type		Description
-SET_ANGERSCRIPT		script file path		Run the first time an NPC acquires an enemy.
-SET_ATTACKSCRIPT	script file path		Script run when this entity attacks
-SET_AWAKESCRIPT		script file path		Script run when entity is startled by an event.
-SET_BLOCKEDSCRIPT	script file path		Script run when entity is blocked by another entity and unable to move.
-SET_DEATHSCRIPT		script file path		Script run when you are killed. Note that if you have SET_UNDYING set to “true”, this script will execute when you get down to 1 health.
-SET_DELAYEDSCRIPT	script file path		Script to run after a certain amount of time has passed (see “SET_DELAYSCRIPTTIME”)
-SET_FFIRESCRIPT 	script file path		Script to run when player has shot own team repeatedly
-SET_FFDEATHSCRIPT 	script file path		Script to run when player kills a teammate
-SET_FLEESCRIPT		script file path		Script to run when entity is hit and has less than 1/3 of it’s initial health
-SET_LOSTENEMYSCRIPT	script file path		Script run when enemy cannot navigate to his target and gives up.
-SET_MINDTRICKSCRIPT	script file path		Script to run when player uses jedi mind trick on the NPC.
-SET_PAINSCRIPT		script file path		Script run when entity is hit, presuming “ignorepain” is not set to true.
-SET_SPAWNSCRIPT		script file path		Script run when entity is spawned.
-SET_STUCKSCRIPT		script file path		Script run when entity is blocked by world and cannot manuever around in any way.
-SET_USESCRIPT		script file path		Script run when entity is ‘used’ by another entity. The field that must be set on an NPC for being used by another entity is “NPC_targetname”.  So if you wanted a trigger to use an NPC, set the triggers “target” key to “Joe” (for example) and the NPC’s “NPC_targetname” key to “Joe”.  This can be applied to non-NPCs as well.
-SET_VICTORYSCRIPT	script file path		Script run when entity kills someone.
+
+SET_ANGERSCRIPT		script file path	Run the first time an NPC acquires an enemy.
+SET_ATTACKSCRIPT	script file path	Script run when this entity attacks
+SET_AWAKESCRIPT		script file path	Script run when entity is startled by an event.
+SET_BLOCKEDSCRIPT	script file path	Script run when entity is blocked by another entity and unable to move.
+SET_DEATHSCRIPT		script file path	Script run when you are killed. Note that if you have SET_UNDYING set to “true”, this script will execute when you get down to 1 health.
+SET_DELAYEDSCRIPT	script file path	Script to run after a certain amount of time has passed (see “SET_DELAYSCRIPTTIME”)
+SET_FFIRESCRIPT 	script file path	Script to run when player has shot own team repeatedly
+SET_FFDEATHSCRIPT 	script file path	Script to run when player kills a teammate
+SET_FLEESCRIPT		script file path	Script to run when entity is hit and has less than 1/3 of it’s initial health
+SET_LOSTENEMYSCRIPT	script file path	Script run when enemy cannot navigate to his target and gives up.
+SET_MINDTRICKSCRIPT	script file path	Script to run when player uses jedi mind trick on the NPC.
+SET_PAINSCRIPT		script file path	Script run when entity is hit, presuming “ignorepain” is not set to true.
+SET_SPAWNSCRIPT		script file path	Script run when entity is spawned.
+SET_STUCKSCRIPT		script file path	Script run when entity is blocked by world and cannot manuever around in any way.
+SET_USESCRIPT		script file path	Script run when entity is ‘used’ by another entity. The field that must be set on an NPC for being used by another entity is “NPC_targetname”.  So if you wanted a trigger to use an NPC, set the triggers “target” key to “Joe” (for example) and the NPC’s “NPC_targetname” key to “Joe”.  This can be applied to non-NPCs as well.
+SET_VICTORYSCRIPT	script file path	Script run when entity kills someone.
 ```
 
 Note that the script file path should strip off everything from Q:\quake\baseq3\real_scripts\… and does not take a file extension.  So if you wanted to use the script at   
