@@ -428,7 +428,7 @@ The "move" command will make a brush move from a specified coordinate to a secon
 
 `move (<0 0 0>, <0 0 1000>, 1000 )`
 
-will make the brush move from the origin (at <0 0 0>) to 1000 map units above the origin over a time of 1 second.
+will make the brush move from the origin (at \<0 0 0\>) to 1000 map units above the origin over a time of 1 second.
 
 You may also use the "get" and "tag" commands to get the coordinates you want, like so:
 
@@ -753,7 +753,7 @@ Note again that anything with an asterisk (*) will pause script execution until 
 
 Note that "targetname" and "NPC_targetname" are virtually synonymous.
 
-###Behavior Sets:
+### Behavior Sets:
 
 ```
 Set Field Name		Parm Type			Description
@@ -809,7 +809,7 @@ Set ( "SET_PAINSCRIPT", "NULL" );
 SET_DELAYSCRIPTTIME		int		How long in seconds to wait before executing the "delayedscript".
 ```
 
-###NPC-Only Set Fields:
+### NPC-Only Set Fields:
 
 **Speeds, Origins & Angles:**
 
@@ -939,7 +939,7 @@ SET_ICARUS_FREEZE		targetname		Specify name of entity to freeze - !!!NOTE!!! sin
 SET_ICARUS_UNFREEZE		targetname		Specify name of entity to unfreeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
 ```
 
-###General Set Fields:
+### General Set Fields:
 
 **Player-Only:**
 
@@ -1056,7 +1056,7 @@ SET_MENU_SCREEN				menuscreens			NOT IMPLEMENTED
 SET_CLOSINGCREDITS								Show closing credits
 ```
 
-## TABLES
+## Tables
 
 ### Anim Table
 
