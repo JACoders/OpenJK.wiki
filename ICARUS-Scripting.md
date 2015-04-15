@@ -192,9 +192,9 @@ NOTE: The "else" command is not yet available in the BehavEd editor...
 **affect** - This command is used to send a block of commands to an entity other than the one running the current script.  For example:
 
 ```
-Print( "Hello, Fred!")
+print( "Hello, Fred!")
 
-Affect ( "Fred", FLUSH )
+affect ( "Fred", FLUSH )
 {
 	wait( 1000 )
 	print( "Leave me alone!" )
@@ -216,9 +216,9 @@ It's important to remember that an affect simply dumps commands onto another ent
 For example:
 
 ```
-Print( "Hello, Fred!")
+print( "Hello, Fred!")
 
-Affect ( "Fred", FLUSH )
+affect ( "Fred", FLUSH )
 {
 	wait( 1000 )
 	print( "Leave me alone!" )
@@ -238,9 +238,9 @@ Then, a second later, Fred will say:
 This is because "affects" complete instantly for the script the affect is in. If you wanted the reply to Fred to wait a second after Fred spoke, this is what you would do.
 
 ```
-Print( "Hello, Fred!")
+print( "Hello, Fred!")
 
-Affect ( "Fred", FLUSH )
+affect ( "Fred", FLUSH )
 {
 	wait( 1000 )
 	print( "Leave me alone!" )
