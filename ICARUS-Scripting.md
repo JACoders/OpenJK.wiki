@@ -630,8 +630,8 @@ Will plug in a random number between 0 and 3.5.
 
 The only way to access this in BehavEd is to hit the "helper" button next to float type edit boxes and use the "rnd" button and edit fields (as described in the first section).
 
-### TAGs
-TAG( "targetname", ORIGIN/ANGLE )
+### Tags
+tag( "targetname", ORIGIN/ANGLE )
 
 In Q3Radiant, you can place objects called ref_tags. You can set an angle on them by pointing them at an info_null or simply picking an angle. These ref_tags can then be used in scripts as a nice way to get coordinates and angles without having to mess with actual numbers.
 
@@ -740,7 +740,7 @@ This allows you to re-use a script over and over. It might seem like more work a
 
 One thing to keep in mind is that if you are going to make several NPCs use the same script, be very careful making changes to it, as it will affect every NPC using it. However, if you come to find that you wish to (or need to) make a change, you will only have to change one script instead of fifty!
 
-**SET Command Variables:**
+## Set Command Variables:
 
 This is where the majority of the game-specific commands reside. Every set field has a specific function in the game.
 Of immediate importance for setting up and using monsters is the concept of Behavior Sets and Behavior States:
@@ -751,11 +751,9 @@ Of immediate importance for setting up and using monsters is the concept of Beha
 
 Note again that anything with an asterisk (*) will pause script execution until the command is complete.
 
-Note that grayed-out commands/table entries are not implemented.
+Note that "targetname" and "NPC_targetname" are virtually synonymous.
 
-Note that "targetname" and "NPC_targetname" are virtually synonymous
-
-Behavior Sets :
+###Behavior Sets:
 
 ```
 Set Field Name		Parm Type			Description
@@ -811,9 +809,9 @@ Set ( "SET_PAINSCRIPT", "NULL" );
 SET_DELAYSCRIPTTIME		int		How long in seconds to wait before executing the "delayedscript".
 ```
 
-## NPC-Only Set Fields:
+###NPC-Only Set Fields:
 
-**Speeds, Origins & Angles :**
+**Speeds, Origins & Angles:**
 
 ```
 SET_ORIGIN			"x y z"				Sets origin of current entity - in Q3Radiant map coords.
@@ -835,7 +833,7 @@ SET_RIGHTMOVE		int					Speed to move current entity to the right (use negative v
 SET_NOAVOID			"true/false"		Current entity will not do checks to avoid world geometry and other entities.
 ```
 
-**Targets & Goals :**
+**Targets & Goals:**
 
 Note that most goals should usually be waypoint_navgoals, but you can specify any entity as a goal.
 
@@ -856,7 +854,9 @@ SET_REMOVE_TARGET	targetname		Target that is fired when someone completes the BS
 SET_LOCATION*		trigger msg		What trigger_location you're in - Can only be gotten, not set!
 ```
 
-**Animation Data :**
+**Animation Data:**
+
+Note that SET_FACESMILE, SET_FACEHAPPY, SET_FACEGLAD, and the SET_FACESHOCKED commands only have an effect in an OpenJK build past March 2015. They will be simply ignored by the official retail release of the game.
 
 ```
 SET_ANIM_UPPER*				Anim Table		Animation for upper half of current entity model.
@@ -883,7 +883,7 @@ SET_REMOVELHANDBOLT_MODEL 	string			.glm to remove from NPC left hand bolt
 SET_SCALE					float			Scale the entity model
 ```
 
-**Behavioral :**
+**Behavioral:**
 
 ```
 SET_BEHAVIORSTATE		bState Table		Sets the active behavior state of the entity. See Behavior State Table for a list of possible bStates.
@@ -922,7 +922,7 @@ SET_FORCED_MARCH		"true/false"		NPC will not move unless you aim at him
 SET_LOOK_TARGET			"targetname"		The NPC will turn it's head (within its range) to look at whatever NPC/entity you specify. Note that this is automatically set when the NPC has an enemy.
 ```
 
-**Stats :**
+**Stats:**
 
 ```
 SET_SHOOTDIST		float	 	Max distance from which entity will shoot enemies.
@@ -939,9 +939,9 @@ SET_ICARUS_FREEZE		targetname		Specify name of entity to freeze - !!!NOTE!!! sin
 SET_ICARUS_UNFREEZE		targetname		Specify name of entity to unfreeze - !!!NOTE!!! since the ent is frozen, it cannot unfreeze itself, you must have some other entity unfreeze a frozen ent!!!
 ```
 
-## General Set Fields:
+###General Set Fields:
 
-**Player-Only**
+**Player-Only:**
 
 ```
 SET_TREASONED			"true/false"	Player has turned on his own- scripts will stop, ally NPCs will turn on him and level changes won't work.
@@ -950,7 +950,7 @@ SET_LOCK_PLAYER_WEAPONS	"true/false"	Makes it so player cannot switch weapons
 SET_VIEWENTITY			targetname		Make the player look through this ent's eyes - also shunts player movement control to this ent.
 ```
 
-**Players and NPCs**
+**Players and NPCs:**
 
 ```
 SET_INVISIBLE				"true/false"	Makes an NPC not solid and not visible
@@ -971,7 +971,7 @@ SET_MORELIGHT				"true/false"	NPC/Player will have a minimum lighting of 96
 SET_DISMEMBERABLE			"true/false"	NPC/Player will not be dismemberable if you set this to false (default is true)
 SET_NO_FORCE				"true/false"	NPC/Player will not be affected by force powers
 SET_NO_FALLTODEATH			"true/false"	NPC/Player will not scream and tumble and fall to hit death over large drops.
-SET_ITEM					item table		Give items
+SET_ITEM					Item Table		Give items
 SET_FORCE_HEAL_LEVEL		force level		Change force heal level (NPCs don't use this)
 SET_FORCE_JUMP_LEVEL		force level		Change force jump level
 SET_FORCE_SPEED_LEVEL		force level		Change force speed level
@@ -985,7 +985,7 @@ SET_SABER_DEFENSE			force level		Change saber defense level
 SET_SABER_OFFENSE			force level		Change force offense level
 ```
 
-**All Entities**
+**All Entities:**
 
 ```
 SET_COUNT					int				Change an entity's count field
@@ -1000,7 +1000,7 @@ SET_INACTIVE				"true/false"	in lieu of using a target_activate or target_deacti
 SET_FUNC_USABLE_VISIBLE		"true/false"	provides an alternate way of changing func_usable to be visible or not, DOES NOT AFFECT SOLID
 ```
 
-**Text Printing control:**
+**Text Printing Control:**
 
 ```
 SET_SCROLLTEXT			int			ID of text string to print
@@ -1010,7 +1010,8 @@ SET_SCROLLTEXTCOLOR		string		Color of scrolling text RED,WHITE,BLUE, YELLOW
 ```
 
 **Non-NPC Animation:**  
-These commands are for use on misc_model_breakables only
+
+These commands are for use on misc_model_breakables only.
 
 ```
 SET_STARTFRAME			int				frame to start animation sequence on
@@ -1071,7 +1072,7 @@ Read the included **anims.h** file in the "gamesource" directory where BehavEd i
 
 ```
 BS_DEFAULT	  		The default behavior for this NPC. This is what you will use 90% of the time. Use the "behavioral" SET commands listed in the "NPC-Only Set Fields "section to modify their behavior. NOTE: in JK2, an entity's default behavior (BS_DEFAULT) is controlled by the weapon they have equipped. If a Rodian has a disruptor, he acts like a sniper, if he has a lightsaber, he acts like a jedi, etc.
-BS_ADVANCE_FIGHT*	Head to captureGoal and fight along the way, continues when reached captureGoal.
+BS_ADVANCE_FIGHT*	NOT IMPLEMENTED - Head to captureGoal and fight along the way, continues when reached captureGoal.
 BS_FOLLOW_LEADER	Follow your leader and shoot any enemies you come across
 BS_JUMP*			Face navgoal and jump to it
 BS_REMOVE			Once the player is out of viewrange of the NPC, it will remove itself.
