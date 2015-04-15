@@ -506,7 +506,7 @@ A positive value tilts ("rolls") the camera to the right, a negative value tilts
 
 **Follow** - Allows the camera to automatically aim itself at a group of entities.
 
-`camera( FOLLOW, "cameraGroup", speed, initialLerp )`
+camera( FOLLOW, "cameraGroup", speed, initialLerp )
 
 The "cameraGroup" is a string. Every entity with the same string in it's "cameraGroup" will be part of the "scene". The camera will find the center of every "actor" in the scene and stay pointed at the center of them. This is useful not just for following a moving actor but also for framing groups of actors. To set someone's cameraGroup, use the SET_CAMERA_GROUP command (see the Set Command Variables section).
 
@@ -516,7 +516,7 @@ The second parameter is the camera's turning speed. The higher the turning speed
 
 **Track** - Makes the camera move along a path.
 
-`Camera( TRACK, "trackName", speed, initialLerp )`
+Camera( TRACK, "trackName", speed, initialLerp )
 
 The "trackName" should be the targetname of the first in a series of linked path_corners on your map. The camera will move from path_corner to path_corner until it reaches the end. You may target the last path_corner at whatever you want and the camera will fire it when it gets there.
 
@@ -528,7 +528,7 @@ When the camera gets to a path_corner, it will look at the next path_corner to s
 
 **Distance** - Makes the camera keep a specific distance from it's cameraGroup's center.
 
-`Camera( DISTANCE, distance, initialLerp )`
+Camera( DISTANCE, distance, initialLerp )
 
 This command works in conjunction with the "FOLLOW" command, and usually the "TRACK" command. The "distance" you specify tells the camera to speed up or slow down to maintain a constant distance from the "cameraGroup" specified in the "FOLLOW" command. If the camera is on a track, it will stay on the track and try to keep this distance (overriding any speed value set by the TRACK command).
 
@@ -536,7 +536,7 @@ The "initialLerp" will make the camera speed up to get to the desired distance f
 
 **Fade** - Makes the camera change it's RGB color and opacity from one value to another.
 
-`Camera( FADE, startRGB, startOpacity, endRGB, endOpacity, duration )`
+Camera( FADE, startRGB, startOpacity, endRGB, endOpacity, duration )
 
 Very simply, used to create a colored overlay that can fade in and out. To do a simple fade to black lasting 2 seconds:
 
@@ -546,7 +546,7 @@ You can also fade back from black, fade to/from white or whatever color you want
 
 **Shake** - Makes the camera shake for a certain amount of time.
 
-`Camera( SHAKE, intensity, duration )`
+Camera( SHAKE, intensity, duration )
 
 "intensity" can be from 1 to 16.
 
