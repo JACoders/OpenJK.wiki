@@ -4,6 +4,7 @@ How does the engine work? Where would you start with your change? This is where 
 * [[Multiplayer Overview]]
 * [[Singleplayer Overview]]
 * [[Compilation Guide]]
+* [[ICARUS Scripting]]
 * TODO
 
 [[Documentation References]]
