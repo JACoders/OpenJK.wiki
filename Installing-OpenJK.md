@@ -9,6 +9,7 @@ Steam installs Jedi Academy to `<steam folder>/steamapps/common/Jedi Academy/`.
 ## Linux
 * Where should the game be installed?
 * Home folder? What about if they want to install system-wide?
+* SDL2 runtime needs to be installed.
 
 ## OS X
 OS X I'm not sure about. Apps should be able to be drag/dropped into Applications folder, but then you need the assets to go somewhere.
