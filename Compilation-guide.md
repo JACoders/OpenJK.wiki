@@ -41,6 +41,24 @@ $ sudo apt-get install libjpeg8-dev libpng12-dev zlib1g-dev libsdl2-dev
 
 There will be equivalent commands on other Linux distros.
 
+### CentOS 7 for dedicated server & mp libraries
+
+Install the dependencies:
+
+```
+$ sudo yum install libjpeg-devel libpng-devel zlib-devel
+```
+
+Run cmake with `-i` to select the desired parts of OpenJK to build.
+
+Or when cross-compiling for 32 bit:
+
+```
+$ sudo yum install glibc-devel.i686 libstdc++-devel.i686 libjpeg-turbo-devel.i686 libpng-devel.i686 zlib-devel.i686
+```
+
+Run cmake with `-DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32`
+
 ## OS X
 We recommend using a package manager similar [MacPorts](https://www.macports.org/) or [Homebrew](http://brew.sh/) to download and install the dependencies. Using Homebrew, you can use the following command:
 ```
