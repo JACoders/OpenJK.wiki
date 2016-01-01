@@ -41,6 +41,11 @@ $ sudo apt-get install libjpeg8-dev libpng12-dev zlib1g-dev libsdl2-dev make bui
 
 There will be equivalent commands on other Linux distros.
 
+For example on openSUSE you will need:
+```
+$ sudo zypper in libjpeg8-devel libpng16-devel zlib-devel libSDL2-devel
+```
+
 ### CentOS 7 for dedicated server & mp libraries
 
 Install the dependencies:
