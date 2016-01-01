@@ -112,6 +112,8 @@ cd !$
 cmake ..
 ```
 
+It is recommended to set the install prefix: `cmake -DCMAKE_INSTALL_PREFIX=/path/to/GameData ..
+
 # Compiling
 Compiling the source code depends on the project/makefile generated. Instructions for the main build tool on each supported platform are supplied below.
 
