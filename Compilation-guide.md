@@ -46,7 +46,7 @@ For example on openSUSE you will need:
 $ sudo zypper in libjpeg8-devel libpng16-devel zlib-devel libSDL2-devel
 ```
 
-### CentOS 7 for dedicated server & mp libraries
+### CentOS 7 for dedicated server and MP libraries
 
 Install the dependencies:
 
@@ -67,8 +67,7 @@ Run cmake with `-DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32`
 ## OS X
 We recommend using a package manager similar [MacPorts](https://www.macports.org/) or [Homebrew](http://brew.sh/) to download and install the dependencies. Using Homebrew, you can use the following command:
 ```
-$ brew install zlib libjpeg libpng
-$ brew install sdl2 --universal
+$ brew install zlib libjpeg libpng sdl2 --universal
 ```
 ``zlib`` is installed as part of ``libpng``.
 
