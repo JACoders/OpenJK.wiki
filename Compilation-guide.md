@@ -36,7 +36,7 @@ For Windows builds, all the dependencies are provided with the source code.
 ## Linux
 On Debian-based distros, the following command will download and install the required dependencies:
 ```
-$ sudo apt-get install libjpeg8-dev libpng12-dev zlib1g-dev libsdl2-dev make build-essential
+$ sudo apt-get install libjpeg8-dev libpng12-dev zlib1g-dev libsdl2-dev build-essential
 ```
 
 There will be equivalent commands on other Linux distros.
