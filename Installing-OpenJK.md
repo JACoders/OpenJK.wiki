@@ -1,15 +1,27 @@
-This guide will describe how to install OpenJK from [the weekly builds](http://builds.openjk.org) and where OpenJK differs from the retail version of Jedi Academy. Make sure to grab the latest build for your operating system from <http://builds.openjk.org>.
+This guide will describe how to install OpenJK from [the weekly builds](https://builds.openjk.org). Make sure to grab the latest build for your operating system.
 
 ## Windows
-### Non-Steam installations
 
-### Steam installations
-Steam installs Jedi Academy to `<steam folder>/steamapps/common/Jedi Academy/`.
+1. Extract the ZIP package.
+2. Move all files and folders included into your game's "GameData" directory (usually located under `C://Program Files (x86)/LucasArts/Star Wars Jedi Knight - Jedi Academy/`) -- so that the EXE files sit just above the "base" folder.
+3. Create a shortcut to "openjk.x86.exe" and use it to launch the Multiplayer game. For Single-Player, use "openjk_sp.x86.exe".
+
+## Mac OS X
+* [SDL2 runtime](https://www.libsdl.org/download-2.0.php) needs to be installed.
+
+1. Open (and mount) the disk image.
+2. Move all files included in the "JediAcademy" folder to `/Applications/Jedi Knight Jedi Academy.app/Contents/` -- so that the apps sit just above the "base" folder.
+3. Drag the "OpenJK" and "OpenJK SP" apps to your dock, or create an alias to them, and use them to launch the game.
 
 ## Linux
-* Where should the game be installed?
-* Home folder? What about if they want to install system-wide?
-* SDL2 runtime needs to be installed.
+* [SDL2 runtime](https://www.libsdl.org/download-2.0.php) needs to be installed.
 
-## OS X
-OS X I'm not sure about. Apps should be able to be drag/dropped into Applications folder, but then you need the assets to go somewhere.
+1. Extract the tarball (TAR.GZ) package.
+2. Move the files included in the "base" folder to your game's "GameData/base" folder. Remove the empty "base" folder.
+3. Move all other files and folders included into your game's "GameData" directory -- so that the binaries sit just above the "base" folder.
+4. Use "openjk.x86*" and "openjk_sp.x86*" to run the game. Create links or launchers to them, based on your chosen Linux desktop environment.
+
+## Steam installations
+Steam installs Jedi Academy to `<steam folder>/steamapps/common/Jedi Academy/`. You'll find the "GameData" directory there.
+
+Follow the same steps as for non-Steam installations.
