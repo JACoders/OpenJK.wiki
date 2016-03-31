@@ -19,7 +19,7 @@ This guide will describe how to install OpenJK from [the weekly builds](https://
 
 1. Extract the tarball (TAR.GZ) package.
 2. Move the files included in the "base" folder into your game's "GameData/base" folder. Remove the empty "base" folder.
-3. Move all other files and folders included into your game's "GameData" directory -- so that the binaries sit just above the "base" folder.
+3. Move all other files and folders included in the "JediAcademy" folder into your game's "GameData" directory -- so that the binaries sit just above the "base" folder.
 4. Use "openjk.x86\*" and "openjk_sp.x86\*" to run the game. Create links or launchers to them, based on your chosen Linux desktop environment.
 
 ## Steam Installations
