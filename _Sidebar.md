@@ -1,7 +1,8 @@
 [[https://raw.githubusercontent.com/JACoders/OpenJK/master/shared/icons/OpenJK_Icon_1024.png|height=210px|width=210px]]
 
 ### Overview
-* [README](https://github.com/mwclient/mwclient/blob/master/README.rst)
+* [[Home]]
+* [README](https://github.com/JACoders/OpenJK/blob/master/README.md)
 * [[Goals]]
 
 ### Setup
