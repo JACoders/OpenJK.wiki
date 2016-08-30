@@ -3,7 +3,7 @@ This guide will describe how to install OpenJK from [the weekly builds](https://
 ## Windows
 
 1. Extract the ZIP package.
-2. Move all files and folders included into your game's "GameData" directory (usually located under `C:\Program Files (x86)/LucasArts/Star Wars Jedi Knight - Jedi Academy/`) -- so that the EXE files sit just above the "base" folder.
+2. Move all files and folders in the "JediAcademy" folder into your game's "GameData" directory (usually located under `C:\Program Files (x86)\LucasArts\Star Wars Jedi Knight - Jedi Academy\`) -- so that the EXE file sit just above the "base" folder.
 3. Create a shortcut to "openjk.x86.exe" and use it to launch the Multiplayer game. For Single-Player, use "openjk_sp.x86.exe".
 
 ## Mac OS X
