@@ -115,7 +115,7 @@ This method is recommended for build scripts such as those used in automated bui
 ```
 cd $HOME/openjk
 mkdir build
-cd !$
+cd build
 cmake ..
 ```
 
@@ -130,7 +130,7 @@ Compiling the source code depends on the project/makefile generated. Instruction
 3. Build the solution.
 4. Built files can be found in `build/<project name>/<build configuration>/`.
 
-> OpenJK makes use of some standard C/C++ headers which aren't available by default in older versions of Visual Studio. Please make sure you're running the [latest version of Visual Studio](http://www.visualstudio.com/en-us/news/vs2013-community-vs.aspx)!
+> OpenJK makes use of some standard C/C++ headers which aren't available by default in older versions of Visual Studio. Please make sure you're running the [latest version of Visual Studio](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx)!
 
 ### Linux/OS X
 Simply run `make` from the `build` folder. On multicore CPUs, you can improve the speed of compilation by passing the `-j` option: ``make -jN``, Where `N` is the number of cores in your CPU.
@@ -143,5 +143,5 @@ A list of projects can be found by running `make help`.
 
 If you have set `CMAKE_INSTALL_PREFIX` correctly, running `make install` will copy all the built files into their correct places in your `GameData` folder, ready to run and test.
 
-## Linux and multiarch builds
+# Linux and multiarch builds
 If you are attempting to build 32-bit binaries under 64-bit Linux, chances are you will be able to make use of multiarch support in most modern Linux distros. If you are having problems, then we suggest creating a 32-bit chroot and building inside of the chroot. This is what we do for our automated builds!
