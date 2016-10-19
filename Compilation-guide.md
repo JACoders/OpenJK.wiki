@@ -156,3 +156,15 @@ Now that you have built binaries for the game, you can move them to the appropri
 4. Rename `openjk.ARCH(.exe)` to `jamp(.exe)`
 5. Rename `openjk_sp.ARCH(.exe)` to `jasp(.exe)`
 6. You're done! You can now launch OpenJK singleplayer by running `jasp`, or multiplayer by running `jamp`!
+
+## Compiling OpenJO
+Some users wish to compile OpenJO (Jedi Outcast) instead of just Jedi Academy. Due to possible bugs and lack of support, OpenJO compilation is disabled by default. Additionally, there is no multiplayer OpenJO build support at this time. To enable OpenJO compilation, follow these steps:
+1. Edit CMakeLists.txt in the repository directory.
+2. Change the `BuildJK2SPEngine`, `BuildJK2SPGame`, and `BuildJK2SPRdVanilla` options to ON.
+3. Follow the 'Getting the Dependencies', 'Generating Project Files', 'Compiling', and 'Installing' sections above.
+5. In your Jedi Outcast `GameData` folder, delete/move all existing files except for the `base` folder and `version.inf`.
+6. Copy the following files from the Jedi Academy `GameData` to the Jedi Outcast `GameData`:
+* `cgamex86.dll/so`, `uix86.dll/so`,
+* `SDL2.dll/so`, `OpenAL32.dll/so`,
+* `jospgamex86.dll/so`, `rdjosp-vanilla_x86.dll/so`
+7. Copy `openjo_sp(.exe)` from the Jedi Academy `GameData` to the Jedi Outcast `GameData` and rename it to `jk2sp(.exe)`.
