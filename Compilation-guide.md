@@ -1,3 +1,7 @@
+This guide will describe how to install OpenJK (Jedi Academy) and optionally OpenJO (Jedi Outcast) by compiling from this source repository.
+
+**Warning:** This guide is meant for those with minimal technical expertise, as developer tools are necessary to build OpenJK. If you would like to install OpenJK from pre-built binaries, see [[Installing OpenJK]].
+
 # Before we begin
 You will need the following applications installed on your system:
 * [CMake](http://www.cmake.org)
