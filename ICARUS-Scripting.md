@@ -424,23 +424,47 @@ You can also wait for sounds played on CHAN_VOICE_ATTEN and CHAN_VOICE_GLOBAL ch
 ### Brush Manipulation Commands
 (move, rotate)
 
-The "move" command will make a brush move from a specified coordinate to a second coordinate over a certain amount of milliseconds, like so:
+Think of each "move" command as the waypoint, a keyframe in your animation the brush will move between, example:
+```
+	loop ( -1 )
+	{
+		move ( < 0.000 0.000 0.000 >, < 0.000 0.000 0.000 >, 2000.000 );
+		wait ( 5000.000 );
+		move ( < 0.000 0.000 100.000 >, < 0.000 0.000 0.000 >, 2000.000 );
+		wait ( 5000.000 );
+	}
+```
+This code will put the affected entity on a constant motion between (0,0,0) and (0,0,100), each move taking 2 seconds, with 3 second stops.
 
-`move (<0 0 0>, <0 0 1000>, 1000 )`
-
-will make the brush move from the origin (at \<0 0 0\>) to 1000 map units above the origin over a time of 1 second.
+While the first set of coordinates refers to position on map, the second set of numbers refers to rotation that happens between the waypoints.
+```
+	loop ( -1 )
+	{
+		move ( < 0.000 0.000 0.000 >, < 0.000 0.000 0.000 >, 2000.000 );
+		wait ( 5000.000 );
+		move ( < 0.000 0.000 0.000 >, < 0.000 180.000 0.000 >, 2000.000 );
+		wait ( 5000.000 );
+	}
+```
+This code will continously 'flip' the entity by 180 degrees on the Z axis.
 
 You may also use the "get" and "tag" commands to get the coordinates you want, like so:
 
-`move ( tag("spot1", ORIGIN), tag("spot2", ORIGIN), 1000 )`
+```
+move ( tag("spot1", ORIGIN), tag("rotation1", ORIGIN), 1000 )
+```
 
-`move ( get(VECTOR, "parm1"), get(VECTOR, "parm2"), 1000 )`
+```
+move ( get(VECTOR, "parm1"), get(VECTOR, "parm2"), 1000 )
+```
 
 More on the tag and get commands later...
 
 The rotate turns the brush to a specific angle over time, like so:
 
-`rotate( <0 90 0>, 1000 )`
+```
+rotate( <0 90 0>, 1000 )
+```
 
 Turns brush's yaw to 90 over 1 second.
 
