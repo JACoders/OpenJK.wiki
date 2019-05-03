@@ -41,7 +41,7 @@ On Debian-based distros, the following command will download and install the req
 $ sudo apt-get install libjpeg8-dev libpng12-dev zlib1g-dev libsdl2-dev build-essential
 ```
 
-There will be equivalent commands on other Linux distros.
+Note, that newer distros have renamed libpng12-dev to libpng-dev.  There will be equivalent commands on other Linux distros.
 
 For example on openSUSE you will need:
 ```
