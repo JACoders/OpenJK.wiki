@@ -36,35 +36,49 @@ The following libraries are required to build OpenJK:
 For Windows builds, all the dependencies are provided with the source code.
 
 ### Linux
-On Debian-based distros, the following command will download and install the required dependencies:
-```
-$ sudo apt-get install libjpeg8-dev libpng12-dev zlib1g-dev libsdl2-dev build-essential
-```
 
-Note, that newer distros have renamed libpng12-dev to libpng-dev.  There will be equivalent commands on other Linux distros.
+#### Debian/Ubuntu
 
-For example on openSUSE you will need:
+On Debian-based distros (including Ubuntu), the following commands will download and install the required dependencies for the current system:
 ```
-$ sudo zypper in libjpeg8-devel libpng16-devel zlib-devel libSDL2-devel
+$ sudo apt-get update
+$ sudo apt-get install build-essential cmake libjpeg-dev libpng-dev zlib1g-dev libsdl2-dev
 ```
 
-#### CentOS 7 for dedicated server and MP libraries
-
-Install the dependencies:
-
+If you intend to cross-compile for 32-bit on a 64-bit system, run the following commands:
 ```
-$ sudo yum install libjpeg-devel libpng-devel zlib-devel
-```
-
-Run cmake with `-i` to select the desired parts of OpenJK to build.
-
-Or when cross-compiling for 32 bit:
-
-```
-$ sudo yum install glibc-devel.i686 libstdc++-devel.i686 libjpeg-turbo-devel.i686 libpng-devel.i686 zlib-devel.i686
+$ sudo dpkg --add-architecture i386
+$ sudo apt-get update
+$ sudo apt-get install build-essential cmake gcc-multilib g++-multilib libjpeg-dev:i386 libpng-dev:i386 zlib1g-dev:i386 libsdl2-dev:i386
 ```
 
-Run cmake with `-DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32`
+#### openSUSE
+
+On openSUSE, the following commands will download and install the required dependencies for the current system:
+```
+$ sudo zypper in cmake make gcc gcc-c++ libjpeg8-devel libpng-devel zlib-devel libSDL2-devel libglvnd-devel
+```
+
+If you intend to cross-compile for 32-bit on a 64-bit system, run the following commands:
+```
+$ sudo zypper in cmake make gcc-32bit gcc-c++-32bit libjpeg8-32bit libpng-devel-32bit zlib-devel-32bit libSDL2-devel-32bit libglvnd-32bit libglvnd-devel-32bit
+```
+
+#### CentOS 7 (server only)
+
+On CentOS 7, the following commands will download and install the required dependencies for the current system (dedicated server and MP libraries only):
+```
+$ sudo yum install epel-release
+$ sudo yum install cmake3 make gcc gcc-c++ glibc-devel libstdc++-devel libjpeg-turbo-devel libpng-devel zlib-devel
+```
+
+If you intend to cross-compile for 32-bit on a 64-bit system, run the following commands:
+```
+$ sudo yum install epel-release
+$ sudo yum install cmake3 make gcc gcc-c++ glibc-devel.i686 libstdc++-devel.i686 libjpeg-turbo-devel.i686 libpng-devel.i686 zlib-devel.i686
+```
+
+Run cmake3 with `-i` to select the desired parts of OpenJK to build.
 
 ### OS X
 We recommend using a package manager similar [MacPorts](https://www.macports.org/) or [Homebrew](http://brew.sh/) to download and install the dependencies. Using Homebrew, you can use the following command:
@@ -119,7 +133,22 @@ cd build
 cmake ..
 ```
 
-It is recommended to set the install prefix: `cmake -DCMAKE_INSTALL_PREFIX=/path/to/GameData ..
+It is recommended to set the install prefix:
+```
+cmake -DCMAKE_INSTALL_PREFIX=/path/to/GameData ..
+```
+
+To cross-compile for 32-bit on a 64-bit system:
+```
+cmake -DCMAKE_TOOLCHAIN_FILE=CMakeModules/Toolchains/linux-i686.cmake ..
+```
+
+To build only the dedicated server and MP libraries:
+```
+cmake -DBuildMPEngine=OFF -DBuildMPRdVanilla=OFF -DBuildMPCGame=OFF -DBuildMPUI=OFF -DBuildSPEngine=OFF -DBuildSPGame=OFF -DBuildSPRdVanilla=OFF ..
+```
+
+Note that on CentOS 7, you may need to use `cmake3` instead of `cmake`.
 
 ## Compiling
 Compiling the source code depends on the project/makefile generated. Instructions for the main build tool on each supported platform are supplied below.
