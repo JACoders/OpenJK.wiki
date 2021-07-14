@@ -140,7 +140,7 @@ cmake -DCMAKE_INSTALL_PREFIX=/path/to/GameData ..
 
 To cross-compile for 32-bit on a 64-bit system:
 ```
-cmake -DCMAKE_TOOLCHAIN_FILE=CMakeModules/Toolchains/linux-i686.cmake ..
+cmake -DCMAKE_TOOLCHAIN_FILE=cmake/Toolchains/linux-i686.cmake ..
 ```
 
 To build only the dedicated server and MP libraries:
