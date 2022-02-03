@@ -87,6 +87,12 @@ $ brew install zlib libjpeg libpng sdl2 --universal
 ```
 ``zlib`` is installed as part of ``libpng``.
 
+With MacOS 11 (Big Sur) and on Apple silicon ARM64 processors (like the M1), all native ARM64 code must be signed or the operating system prevents its execution. 
+
+You can self-sign the created bundle with the following command:
+
+`codesign --force --deep --sign - openjk.aarch64.app`
+
 ## Generating project files
 We use CMake as our cross-platform makefile generator. This allows us to maintain a single set of project files, and have CMake generate the Visual Studio solution, Makefile, or Xcode project files for us. CMake can be downloaded from the [CMake website](http://www.cmake.org), or through your package manager.
 Instructions for installing CMake can be found [[here|Installing-CMake-on-Windows]].
