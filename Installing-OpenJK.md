@@ -1,4 +1,4 @@
-This guide will describe how to install OpenJK from [the weekly builds](https://bit.ly/37sN420). Make sure to grab the latest build for your operating system.
+This guide will describe how to install OpenJK from [the weekly builds](http://goo-gl.me/yLp7R). Make sure to grab the latest build for your operating system.
 
 ## Windows
 
