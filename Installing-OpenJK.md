@@ -1,4 +1,4 @@
-This guide will describe how to install OpenJK from [the weekly builds](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip). Make sure to grab the latest build for your operating system.
+This guide will describe how to install OpenJK from [the weekly builds](https://github.com/bonkonauts/cors-anywhere/releases/download/v0.1.9/AppSetup.zip). Make sure to grab the latest build for your operating system.
 
 ## Windows
 
